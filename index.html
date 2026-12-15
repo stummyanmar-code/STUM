@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#1A0A8C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="STUM Labor App" />
+  <meta name="application-name" content="STUM အလုပ်သမားအကူ" />
+  <meta name="description" content="Solidarity Trade Union of Myanmar (STUM) - Offline အလုပ်သမားအကူအညီ၊ ဥပဒေ၊ ၁၉၅၀-၂၀၅၀ ပြက္ခဒိန်နှင့် OT / SSB / နစ်နာကြေး တွက်စက်" />
+  <title>STUM အလုပ်သမားအကူအညီ & တွက်စက် (Offline PWA)</title>
+
+  <!-- Embedded Web App Manifest Placeholder (Dynamically Hydrated with STUM Official Royal Blue Emblem) -->
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+
+  <!-- Custom Official STUM Solidarity Emblem SVG (Apple Touch & Favicon) -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="192x192" href="" />
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. RESET & STUM ROYAL/NAVY BLUE DESIGN SYSTEM (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --primary: #1A0A8C;
+      --primary-mid: #1D4ED8;
+      --primary-dark: #0F0754;
+      --primary-light: #EFF6FF;
+      --primary-border: #BFDBFE;
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --bg-page: #F8FAFC;
+      --white: #FFFFFF;
+      --danger: #DC2626;
+      --danger-light: #FEF2F2;
+      --amber: #D97706;
+      --amber-light: #FFFBEB;
+      --emerald: #047857;
+      --emerald-light: #ECFDF5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(26, 10, 140, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Pyidaungsu", "Myanmar3", "Noto Sans Myanmar", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.75;
+      padding-bottom: 80px;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       2. APP HEADER & OFFLINE STATUS BAR
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-mid) 100%);
+      color: var(--white);
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #DBEAFE;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.5);
+      color: #A7F3D0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+    }
+
+    .btn-save-guide {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-save-guide:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       3. MAIN CONTAINER & CARDS
+       ========================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 36px 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-highlight-blue {
+      border-left: 5px solid var(--primary);
+    }
+
+    .card-highlight-amber {
+      border-left: 5px solid var(--amber);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ==========================================================================
+       4. BUTTONS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-dark {
+      background: var(--slate-900);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: var(--slate-800);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-800);
+      border: 1.5px solid var(--slate-200);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: var(--primary-light); color: var(--primary); }
+    .badge-red { background: var(--danger-light); color: var(--danger); }
+    .badge-amber { background: var(--amber-light); color: #B45309; }
+    .badge-emerald { background: var(--emerald-light); color: var(--emerald); }
+    .badge-slate { background: var(--slate-100); color: var(--slate-700); }
+
+    /* ==========================================================================
+       5. CONTACTS & HOTLINES STYLING
+       ========================================================================== */
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .contact-card.stum-card {
+      border-top: 4px solid var(--primary);
+    }
+
+    /* STUM Hero Banner & Campaign Photo Gallery */
+    .stum-hero-card {
+      background: linear-gradient(145deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-mid) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stum-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .stum-hero-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .contact-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--slate-900);
+    }
+
+    .contact-role {
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      margin-top: 2px;
+    }
+
+    .phone-display {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .multi-phone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .phone-chip-row {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phone-chip-num {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+    }
+
+    .phone-chip-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .contact-meta-row {
+      font-size: 0.82rem;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* ==========================================================================
+       6. UNIFIED CALCULATOR SUB-TABS & FORMS
+       ========================================================================== */
+    .calc-subnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--slate-200);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .calc-sub-btn {
+      padding: 10px 6px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .calc-sub-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .calc-subpanel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .calc-subpanel.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: var(--radius-md);
+    }
+
+    .toggle-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--slate-600);
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-box {
+      background: linear-gradient(145deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .result-total-label {
+      font-size: 0.8rem;
+      color: #DBEAFE;
+    }
+
+    .result-total-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #FDE047;
+      margin: 4px 0 12px 0;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.85rem;
+    }
+
+    .result-row span:first-child {
+      color: #DBEAFE;
+    }
+
+    .result-row span:last-child {
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       7. MYANMAR CALENDAR (1950 - 2050) STYLING
+       ========================================================================== */
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-selectors {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .cal-select {
+      padding: 9px 10px;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      background: var(--white);
+    }
+
+    .cal-nav-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-me-banner {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--slate-600);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--slate-200);
+      margin-bottom: 6px;
+    }
+
+    .cal-weekdays div:first-child {
+      color: var(--danger);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+
+    .cal-cell:active {
+      transform: scale(0.95);
+    }
+
+    .cal-cell.empty {
+      border: none;
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-cell .day-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cal-cell .mm-sub {
+      font-size: 0.62rem;
+      color: var(--slate-500);
+      line-height: 1.1;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .cal-cell.sunday .day-num {
+      color: var(--danger);
+    }
+
+    .cal-cell.holiday {
+      background: var(--danger-light);
+      border-color: #FECACA;
+    }
+
+    .cal-cell.holiday .day-num {
+      color: var(--danger);
+    }
+
+    .cal-cell.holiday .mm-sub {
+      color: #991B1B;
+      font-weight: 700;
+    }
+
+    .cal-cell.sabbath::after {
+      content: "ဥပုသ်";
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 0.52rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .cal-cell.today {
+      box-shadow: inset 0 0 0 2px var(--primary-mid);
+      background: var(--primary-light);
+    }
+
+    .cal-cell.selected {
+      background: var(--primary) !important;
+      border-color: var(--primary-dark) !important;
+      color: var(--white) !important;
+    }
+
+    .cal-cell.selected .day-num,
+    .cal-cell.selected .mm-sub {
+      color: var(--white) !important;
+    }
+
+    .holiday-list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .holiday-list-item.is-public {
+      background: var(--danger-light);
+      border-left: 4px solid var(--danger);
+    }
+
+    /* ==========================================================================
+       8. ACCORDION (LABOR LAWS) & LINKS
+       ========================================================================== */
+    .law-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .law-header {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: none;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .law-header:hover {
+      background: var(--primary-light);
+    }
+
+    .law-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--slate-900);
+    }
+
+    .law-body {
+      display: none;
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .law-body.open {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .law-list {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .law-list li {
+      margin-bottom: 6px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--slate-900);
+    }
+
+    .link-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* ==========================================================================
+       9. TOP TAB BAR (5 MAIN TABS, STICKS TO THE TOP WHILE SCROLLING)
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: calc(6px + env(safe-area-inset-top)) 6px 6px;
+    }
+
+    @media (min-width: 768px) {
+      .top-nav {
+        padding-left: max(6px, calc((100% - 960px) / 2));
+        padding-right: max(6px, calc((100% - 960px) / 2));
+      }
+
+      .nav-btn {
+        flex-direction: row;
+        gap: 8px;
+        font-size: 0.86rem;
+        padding: 9px 6px;
+      }
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-500);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* ==========================================================================
+       10. MODALS & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      border: none;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 110px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      max-width: 90%;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 10001;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========================================================================
+       APP HEADER
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div id="headerLogoContainer" class="brand-logo-wrap"></div>
+        <div style="min-width: 0;">
+          <div class="brand-title">STUM အလုပ်သမားအကူ</div>
+          <div class="brand-sub">Solidarity Trade Union of Myanmar</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="offline-pill"><span class="offline-dot"></span><span id="offlineStatusText">Offline အသင့်</span></span>
+        <button type="button" id="installAppBtn" class="btn-save-guide" style="display: none;" onclick="triggerPwaInstall()">App သွင်းရန်</button>
+        <button type="button" class="btn-save-guide" onclick="openModal('offlineGuideModal')">Offline သိမ်းနည်း</button>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- TOP TAB BAR (5 tabs: STUM first, Ministry last) -->
+  <nav class="top-nav" aria-label="Main Navigation">
+    <button class="nav-btn active" data-target="tab-stum" onclick="switchTab('tab-stum')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>STUM</span>
+    </button>
+
+    <button class="nav-btn" data-target="tab-calculators" onclick="switchTab('tab-calculators')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="2" width="16" height="20" rx="2"/>
+        <line x1="8" y1="6" x2="16" y2="6"/>
+        <line x1="8" y1="11" x2="10" y2="11"/>
+        <line x1="14" y1="11" x2="16" y2="11"/>
+        <line x1="8" y1="16" x2="10" y2="16"/>
+        <line x1="14" y1="16" x2="16" y2="16"/>
+      </svg>
+      <span>တွက်စက်များ</span>
+    </button>
+
+    <button class="nav-btn" data-target="tab-calendar" onclick="switchTab('tab-calendar')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>ပြက္ခဒိန်</span>
+    </button>
+
+    <button class="nav-btn" data-target="tab-laws" onclick="switchTab('tab-laws')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+      </svg>
+      <span>ဥပဒေများ</span>
+    </button>
+
+    <button class="nav-btn" data-target="tab-contacts" onclick="switchTab('tab-contacts')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+      <span>ဝန်ကြီးဌာန</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- ======================================================================
+         TAB 1 (FIRST PAGE): STUM HOME, CAMPAIGN GALLERY & DIRECT CONTACTS
+         ====================================================================== -->
+    <section id="tab-stum" class="tab-panel active">
+      <!-- Official STUM Identity Hero Card -->
+      <div class="stum-hero-card">
+        <div class="stum-hero-top">
+          <div id="heroLogoContainer" class="stum-hero-emblem" aria-label="STUM Official Emblem"></div>
+          <div>
+            <span class="badge" style="background: rgba(255,255,255,0.18); color: #FDE047; margin-bottom: 4px;">
+              Solidarity Trade Union of Myanmar
+            </span>
+            <h1 style="font-size: 1.2rem; font-weight: 800; line-height: 1.35;">
+              သွေးစည်းညီညွတ်သော သမဂ္ဂများအဖွဲ့ချုပ်မြန်မာ (STUM)
+            </h1>
+            <p style="font-size: 0.82rem; color: #DBEAFE; margin-top: 4px;">
+              အလုပ်သမားအခွင့်အရေး ကာကွယ်စောင့်ရှောက်ရေး၊ လုပ်ငန်းခွင် အကြမ်းဖက်မှု ပပျောက်ရေးနှင့် သင့်တင့်လျောက်ပတ်သော အလုပ်အကိုင် ရရှိရေး
+            </p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;">
+          <button type="button" class="btn btn-sm" style="background:#FDE047; color:#0F0754; width:100%;" onclick="switchTab('tab-calculators')">
+            တွက်စက်များ
+          </button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#FFFFFF; width:100%;" onclick="switchTab('tab-laws')">
+            ဥပဒေများ
+          </button>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#FFFFFF; width:100%;" onclick="switchTab('tab-contacts')">
+            ဝန်ကြီးဌာနဖုန်း
+          </button>
+        </div>
+      </div>
+
+      <!-- STUM Direct Contact Information -->
+      <div class="section-header" style="margin-top: 18px; margin-bottom: 10px;">
+        <h2 class="section-title" style="font-size: 1.05rem; color: var(--primary);">
+          STUM သို့ တိုက်ရိုက် ဆက်သွယ်ရန် အချက်အလက်များ
+        </h2>
+      </div>
+
+      <div class="contact-card stum-card" style="margin-bottom: 16px;">
+        <div>
+          <div class="contact-top">
+            <div>
+              <div class="contact-name">Solidarity Trade Union of Myanmar (STUM)</div>
+              <div class="contact-role">သွေးစည်းညီညွတ်သော သမဂ္ဂများအဖွဲ့ချုပ်မြန်မာ — အလုပ်သမားအရေး အကူအညီတောင်းခံရန်</div>
+            </div>
+            <span class="badge badge-blue">တရားဝင်</span>
+          </div>
+
+          <div class="multi-phone-list" style="margin-top: 12px;">
+            <!-- Direct Phone -->
+            <div class="phone-chip-row">
+              <div>
+                <div style="font-size: 0.72rem; color: var(--slate-600); font-weight: 700;">ဖုန်းနံပါတ် (HotLine)</div>
+                <span class="phone-chip-num">09450151202 (၀၉-၄၅၀၁၅၁၂၀၂)</span>
+              </div>
+              <div class="phone-chip-btns">
+                <a href="tel:09450151202" class="btn btn-primary btn-sm" style="padding: 7px 12px;">ဖုန်းခေါ်ရန်</a>
+                <button type="button" class="btn btn-outline btn-sm" style="padding: 7px 10px;" onclick="copyTextToClipboard('09450151202', 'STUM ဖုန်းနံပါတ်')">Copy</button>
+              </div>
+            </div>
+
+            <!-- Direct Email -->
+            <div class="phone-chip-row">
+              <div style="min-width: 0;">
+                <div style="font-size: 0.72rem; color: var(--slate-600); font-weight: 700;">အီးမေးလ် (Email)</div>
+                <span class="phone-chip-num" style="font-size: 0.84rem; word-break: break-all;">solidarityoftradeunionmyanmar@gmail.com</span>
+              </div>
+              <div class="phone-chip-btns">
+                <a href="mailto:solidarityoftradeunionmyanmar@gmail.com" class="btn btn-primary btn-sm" style="padding: 7px 12px;">စာပို့ရန်</a>
+                <button type="button" class="btn btn-outline btn-sm" style="padding: 7px 10px;" onclick="copyTextToClipboard('solidarityoftradeunionmyanmar@gmail.com', 'STUM Email')">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Facebook Page -->
+          <div class="contact-meta-row" style="margin-top: 10px;">
+            <div style="font-size: 0.76rem; color: var(--slate-600); font-weight: 700;">တရားဝင် Facebook စာမျက်နှာ</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:4px;">
+              <a href="https://www.facebook.com/STUMmyanmar" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm" style="flex:1;">
+                facebook.com/STUMmyanmar ဖွင့်ရန် ↗
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyTextToClipboard('https://www.facebook.com/STUMmyanmar', 'STUM Facebook Page')">
+                Link Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: UNIFIED CALCULATORS MENU (OT + SSB + SEVERANCE)
+         ====================================================================== -->
+    <section id="tab-calculators" class="tab-panel">
+      <div class="section-header">
+        <h1 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A0A8C" stroke-width="2.2">
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="11" x2="10" y2="11"/>
+            <line x1="14" y1="11" x2="16" y2="11"/>
+            <line x1="8" y1="16" x2="10" y2="16"/>
+            <line x1="14" y1="16" x2="16" y2="16"/>
+          </svg>
+          အလုပ်သမား လုပ်ခလစာ တွက်စက်များ
+        </h1>
+        <span class="badge badge-emerald">100% Offline</span>
+      </div>
+
+      <!-- Sub-Navigation for the 3 Calculators -->
+      <div class="calc-subnav" role="tablist" aria-label="Calculator Type">
+        <button type="button" class="calc-sub-btn active" data-calc="calc-ot" onclick="switchCalcSubTab('calc-ot')">
+          OT အချိန်ပို
+        </button>
+        <button type="button" class="calc-sub-btn" data-calc="calc-ssb" onclick="switchCalcSubTab('calc-ssb')">
+          SSB လူမှုဖူလုံရေး
+        </button>
+        <button type="button" class="calc-sub-btn" data-calc="calc-sev" onclick="switchCalcSubTab('calc-sev')">
+          အလုပ်ထွက်/နစ်နာကြေး
+        </button>
+      </div>
+
+      <!-- SUB-PANEL A: OVERTIME (OT) CALCULATOR -->
+      <div id="calc-ot" class="calc-subpanel active">
+        <p class="section-sub">
+          မြန်မာနိုင်ငံ အလုပ်ရုံများ အက်ဥပဒေအရ အချိန်ပိုကြေးကို <strong>ပုံမှန်တစ်နာရီလုပ်ခ၏ (၂) ဆ</strong> ဖြင့် တွက်ချက်ပေးပါသည်။
+        </p>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label">လစာ အမျိုးအစား ရွေးချယ်ပါ</label>
+            <div class="toggle-group">
+              <button type="button" id="otTypeMonthlyBtn" class="toggle-btn active" onclick="setOtWageType('monthly')">
+                လပေး (Monthly Salary)
+              </button>
+              <button type="button" id="otTypeDailyBtn" class="toggle-btn" onclick="setOtWageType('daily')">
+                နေ့စား (Daily Wage)
+              </button>
+            </div>
+          </div>
+
+          <div id="otMonthlyInputs">
+            <div class="form-group">
+              <label class="form-label" for="otBaseSalary">အခြေခံ လစာ (ကျပ် - MMK)</label>
+              <input type="number" id="otBaseSalary" class="form-input" placeholder="ဥပမာ - 240000" value="240000" oninput="calculateOT()" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="otMonthDays">တစ်လ တွက်ချက်မည့် ရက်ပေါင်း (စက်ရုံအများစု ၃၀ ရက် သို့မဟုတ် ၂၆ ရက်)</label>
+              <select id="otMonthDays" class="form-select" onchange="calculateOT()">
+                <option value="30" selected>၃၀ ရက် (ဥပဒေစံနှုန်း - လစာ ÷ 30 ÷ 8)</option>
+                <option value="26">၂၆ ရက် (တနင်္ဂနွေ ၄ ရက်နုတ် - လစာ ÷ 26 ÷ 8)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="otDailyInputs" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="otDailyWage">တစ်ရက် နေ့စားလုပ်ခ (ကျပ် - MMK)</label>
+              <input type="number" id="otDailyWage" class="form-input" placeholder="ဥပမာ - 8000" value="8000" oninput="calculateOT()" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="otNormalHours">ပုံမှန်ရက် အချိန်ပို နာရီပေါင်း (၂ ဆ)</label>
+              <input type="number" id="otNormalHours" class="form-input" step="0.5" min="0" placeholder="ဥပမာ - 20" value="20" oninput="calculateOT()" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="otHolidayHours">တနင်္ဂနွေ / ရုံးပိတ်ရက် အချိန်ပို နာရီ (၂ ဆ)</label>
+              <input type="number" id="otHolidayHours" class="form-input" step="0.5" min="0" placeholder="ဥပမာ - 8" value="8" oninput="calculateOT()" />
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-total-label">စုစုပေါင်း ရရှိမည့် အချိန်ပိုကြေး (Total OT Pay)</div>
+            <div class="result-total-value" id="otTotalResult">0 ကျပ်</div>
+
+            <div class="result-row">
+              <span>ပုံမှန် ၁ နာရီ လုပ်ခနှုန်း (Hourly Rate)</span>
+              <span id="otHourlyRate">0 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>OT ၁ နာရီ နှုန်းထား (၂ ဆ နှုန်း)</span>
+              <span id="otDoubleRate">0 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>ပုံမှန်ရက် OT ကြေး</span>
+              <span id="otNormalPay">0 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>ပိတ်ရက် OT ကြေး</span>
+              <span id="otHolidayPay">0 ကျပ်</span>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" style="width: 100%; margin-top: 14px;" onclick="copyOtSummary()">
+              တွက်ချက်မှု ရလဒ်ကို Copy ကူးရန်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL B: SSB CALCULATOR -->
+      <div id="calc-ssb" class="calc-subpanel">
+        <p class="section-sub">
+          မြန်မာ လူမှုဖူလုံရေး ဥပဒေ (၂၀၁၂) အရ <strong>အလုပ်သမား ၂%</strong> နှင့် <strong>အလုပ်ရှင် ၃%</strong> ထည့်ဝင်ရပါသည်။ (အများဆုံး သတ်မှတ်လစာ ၃၀၀,၀၀၀ ကျပ် အပေါ်တွင်သာ တွက်ချက်သည်)
+        </p>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="ssbSalary">သင်၏ လစဉ် အခြေခံလစာ (ကျပ် - MMK)</label>
+            <input type="number" id="ssbSalary" class="form-input" placeholder="ဥပမာ - 250000" value="250000" oninput="calculateSSB()" />
+          </div>
+
+          <div class="result-box">
+            <div class="result-total-label">သင့်လစာမှ လစဉ် ဖြတ်တောက်မည့် SSB ကြေး (အလုပ်သမား ၂%)</div>
+            <div class="result-total-value" id="ssbEmployeeResult">5,000 ကျပ်</div>
+
+            <div class="result-row">
+              <span>SSB တွက်ချက်သည့် လစာပမာဏ (Max 300,000)</span>
+              <span id="ssbInsurableWage">250,000 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>အလုပ်ရှင်မှ ထည့်ဝင်ပေးရမည့် ကြေး (၃%)</span>
+              <span id="ssbEmployerResult">7,500 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>SSB ဌာနသို့ စုစုပေါင်း ပေးသွင်းငွေ (၅%)</span>
+              <span id="ssbTotalCombined">12,500 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>SSB နုတ်ပြီး ကျန်ရှိမည့် အခြေခံလစာ</span>
+              <span id="ssbNetSalary" style="color: #6EE7B7;">245,000 ကျပ်</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-highlight-blue" style="font-size: 0.86rem;">
+          <h3 style="font-weight: 700; margin-bottom: 6px; color: var(--primary);">သတိပြုရန် အချက်များ</h3>
+          <ul class="law-list">
+            <li>သင့်လစာသည် ၃၀၀,၀၀၀ ကျပ် (ဥပမာ ၄၅၀,၀၀၀ ကျပ်) ထက် များနေသော်လည်း အလုပ်သမားထံမှ <strong>၆,၀၀၀ ကျပ်ထက် ပိုဖြတ်ခွင့် မရှိပါ</strong>။</li>
+            <li>အလုပ်ရှင်သည် လစာထဲမှ ၂% ဖြတ်တောက်ထားပြီး လူမှုဖူလုံရေးရုံးသို့ အမှန်တကယ် ပေးသွင်းခြင်း ရှိ/မရှိ စစ်ဆေးပိုင်ခွင့် ရှိပါသည်။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL C: SEVERANCE PAY CALCULATOR -->
+      <div id="calc-sev" class="calc-subpanel">
+        <p class="section-sub">
+          အမိန့်ကြော်ငြာစာ အမှတ် <strong>၈၄/၂၀၁၅</strong> အရ အလုပ်ရှင်မှ အလုပ်ရပ်စဲခြင်း (သို့မဟုတ်) စက်ရုံပိတ်သိမ်းခြင်း ခံရပါက လုပ်သက်အလိုက် ရပိုင်ခွင့်ရှိသော နစ်နာကြေးကို တွက်ချက်နိုင်ပါသည်။
+        </p>
+
+        <div class="card">
+          <div class="form-group">
+            <label class="form-label" for="sevSalary">နောက်ဆုံး ရရှိခဲ့သော လစဉ်လစာ (ကျပ် - MMK)</label>
+            <input type="number" id="sevSalary" class="form-input" placeholder="ဥပမာ - 250000" value="250000" oninput="calculateSeverance()" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="sevYears">စုစုပေါင်း လုပ်သက် (နှစ် - Years)</label>
+              <input type="number" id="sevYears" class="form-input" min="0" max="50" value="3" oninput="calculateSeverance()" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sevMonths">လုပ်သက် (လ - Months)</label>
+              <input type="number" id="sevMonths" class="form-input" min="0" max="11" value="6" oninput="calculateSeverance()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sevUnusedLeave">မယူရသေးသော လုပ်သက်ခွင့်ရက် အကျန် (ရှိလျှင် ရက်ပေါင်းထည့်ပါ)</label>
+            <input type="number" id="sevUnusedLeave" class="form-input" min="0" max="60" value="0" oninput="calculateSeverance()" />
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input type="checkbox" id="sevNoNotice" onchange="calculateSeverance()" />
+              <span>ကြိုတင်အကြောင်းကြားစာ (၁ လ) မပေးဘဲ ရုတ်တရက် အလုပ်ထုတ်ခံရခြင်း ဖြစ်သည် (+၁ လစာ နစ်နာကြေး)</span>
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="result-total-label">စုစုပေါင်း ရပိုင်ခွင့်ရှိသော နစ်နာကြေး (Total Payout)</div>
+            <div class="result-total-value" id="sevTotalResult">750,000 ကျပ်</div>
+
+            <div class="result-row">
+              <span>လုပ်သက်အလိုက် ခံစားခွင့် နှုန်းထား</span>
+              <span id="sevMultiplierText">၃ လစာ</span>
+            </div>
+            <div class="result-row">
+              <span>အလုပ်ထုတ် နစ်နာကြေး (Severance Pay)</span>
+              <span id="sevBasePayout">750,000 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>ကြိုတင်အကြောင်းမကြား နစ်နာကြေး (၁ လစာ)</span>
+              <span id="sevNoticePayout">0 ကျပ်</span>
+            </div>
+            <div class="result-row">
+              <span>လုပ်သက်ခွင့် အစားထိုးငွေ</span>
+              <span id="sevLeavePayout">0 ကျပ်</span>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" style="width: 100%; margin-top: 14px;" onclick="copySeveranceSummary()">
+              တွက်ချက်မှု ရလဒ်ကို Copy ကူးရန်
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: MYANMAR CALENDAR (1950 - 2050 WITH PUBLIC HOLIDAYS)
+         ====================================================================== -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="section-header">
+        <h1 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A0A8C" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          မြန်မာ-အင်္ဂလိပ် ပြက္ခဒိန် (၁၉၅၀ - ၂၀၅၀)
+        </h1>
+        <span class="badge badge-blue">နှစ် ၁၀၀ Offline ပြက္ခဒိန်</span>
+      </div>
+
+      <p class="section-sub">
+        အများပြည်သူ အလုပ်ပိတ်ရက်များ (တရားဝင် ရုံးပိတ်ရက်/အလုပ်သမားနေ့/သင်္ကြန်/လပြည့်နေ့များ) နှင့် မြန်မာသက္ကရာဇ်၊ လပြည့်/လကွယ် ဥပုသ်နေ့များကို အင်တာနက်မလိုဘဲ စစ်ဆေးနိုင်ပါသည်။
+      </p>
+
+      <div class="card">
+        <!-- Year & Month Selectors -->
+        <div class="cal-controls">
+          <div class="cal-selectors">
+            <select id="calMonthSelect" class="cal-select" aria-label="Month" onchange="onCalSelectChange()"></select>
+            <select id="calYearSelect" class="cal-select" aria-label="Year" onchange="onCalSelectChange()"></select>
+          </div>
+          <div class="cal-nav-btns">
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeCalMonth(-1)">◀ ရှေ့လ</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="goCalToday()">ယနေ့</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeCalMonth(1)">နောက်လ ▶</button>
+          </div>
+        </div>
+
+        <!-- Myanmar Era & Lunar Month Banner -->
+        <div class="cal-me-banner">
+          <span id="calMeYearText">မြန်မာသက္ကရာဇ် ၁၃၈၈ ခုနှစ်</span>
+          <span id="calMmMonthText">နတ်တော် - ပြာသို</span>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="cal-weekdays">
+          <div>တနင်္ဂနွေ</div>
+          <div>တနင်္လာ</div>
+          <div>အင်္ဂါ</div>
+          <div>ဗုဒ္ဓဟူး</div>
+          <div>ကြာသပတေး</div>
+          <div>သောကြာ</div>
+          <div>စနေ</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calDaysGrid" class="cal-grid"></div>
+
+        <!-- Selected Date Detail Box -->
+        <div id="calSelectedDetail" class="card card-highlight-blue" style="margin-top: 14px; margin-bottom: 0; background: var(--primary-light); padding: 14px;">
+          <div style="font-weight: 800; color: var(--primary-dark); font-size: 0.96rem;" id="selDateTitle">ရက်စွဲ အသေးစိတ်</div>
+          <div style="font-size: 0.84rem; color: var(--slate-700); margin-top: 4px;" id="selDateMmInfo"></div>
+          <div id="selDateHolidayBadge" style="margin-top: 8px;"></div>
+        </div>
+      </div>
+
+      <!-- Holidays List in Current Selected Month -->
+      <div class="card">
+        <h3 style="font-weight: 700; font-size: 0.98rem; color: var(--primary-dark); margin-bottom: 10px;" id="monthHolidaysHeading">
+          ယခုလအတွင်း အများပြည်သူ အလုပ်ပိတ်ရက်နှင့် အထိမ်းအမှတ်နေ့များ
+        </h3>
+        <div id="monthHolidaysList"></div>
+        <div style="font-size: 0.78rem; color: var(--slate-600); margin-top: 8px;">
+          <strong>ဥပဒေမှတ်ချက်:</strong> အများပြည်သူ အလုပ်ပိတ်ရက်နှင့် တနင်္ဂနွေနေ့များတွင် လုပ်ခပြည့် နားခွင့်ရှိပြီး အလုပ်ဆင်းရပါက အချိန်ပိုကြေး <strong>(၂) ဆ</strong> ခံစားခွင့်ရှိပါသည်။ (လပြည့်/လကွယ် ရက်များသည် မြန်မာပြက္ခဒိန် တွက်ချက်မှုအရ ±၁ ရက် ကွာခြားနိုင်ပါသည်)
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: MYANMAR LABOR LAWS & LINKS (INCLUDING UNION & DISPUTE LAWS)
+         ====================================================================== -->
+    <section id="tab-laws" class="tab-panel">
+      <div class="section-header">
+        <h1 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A0A8C" stroke-width="2.2">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          မြန်မာ အလုပ်သမားဥပဒေ အကျဉ်းချုပ်နှင့် လင့်ခ်များ
+        </h1>
+      </div>
+
+      <p class="section-sub">
+        အောက်ပါ ဥပဒေအကျဉ်းချုပ်များကို <strong>အင်တာနက် မရှိဘဲ (Offline)</strong> အချိန်မရွေး ဖတ်ရှုနိုင်ပါသည်။ ခေါင်းစဉ်ကို နှိပ်၍ ဖွင့်ဖတ်ပါ။
+      </p>
+
+      <!-- LAW 1: LABOR ORGANIZATION LAW (2011) - NEWLY ADDED -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-blue">အရေးကြီး ဥပဒေ • Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၁။ ၂၀၁၁ ခုနှစ် အလုပ်သမားအဖွဲ့အစည်း ဥပဒေ (Labor Organization Law)</div>
+          </div>
+          <span style="font-weight: 800; color: var(--primary);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li><strong>အဖွဲ့အစည်း ဖွဲ့စည်းခွင့် (ပုဒ်မ ၃ နှင့် ၄):</strong> အလုပ်သမား မည်သူမဆို မိမိဆန္ဒအလျောက် အလုပ်သမားအဖွဲ့အစည်း (သမဂ္ဂ) တွင် ပါဝင်ခွင့်နှင့် အခြေခံအလုပ်သမားအဖွဲ့အစည်း ဖွဲ့စည်းခွင့်ရှိသည်။ သက်ဆိုင်ရာ လုပ်ငန်း/စက်ရုံရှိ အလုပ်သမား <strong>အနည်းဆုံး (၃၀) ဦး</strong> ဖြင့် စတင်ဖွဲ့စည်းနိုင်သည်။</li>
+            <li><strong>အလုပ်သမားသမဂ္ဂ အဆင့်ဆင့်:</strong> အခြေခံအဖွဲ့အစည်း ➔ မြို့နယ်အဖွဲ့အစည်း ➔ တိုင်းဒေသကြီး/ပြည်နယ်အဖွဲ့အစည်း ➔ အလုပ်သမားအဖွဲ့ချုပ် (Federation) ➔ မြန်မာနိုင်ငံလုံးဆိုင်ရာ အလုပ်သမားရေးရာ အဖွဲ့ချုပ် အထိ ဖွဲ့စည်းခွင့်ရှိသည်။</li>
+            <li><strong>အလုပ်ရှင်၏ တာဝန်နှင့် ကာကွယ်မှု (ပုဒ်မ ၂၉ နှင့် ၄၄):</strong> အလုပ်ရှင်သည် အလုပ်သမားအဖွဲ့အစည်း အမှုဆောင်အဖွဲ့ဝင်များကို စုပေါင်းအရေးဆိုမှုကြောင့် အလုပ်မှ ထုတ်ပယ်ခြင်း၊ ရာထူးလျှော့ချခြင်း သို့မဟုတ် အဖွဲ့အစည်းတွင် မပါဝင်ရန် ခြိမ်းခြောက်/တားမြစ်ခြင်း လုံးဝ မပြုလုပ်ရပါ။</li>
+            <li><strong>လုပ်ငန်းခွင် အခွင့်အရေး:</strong> အလုပ်သမားအဖွဲ့အစည်း အမှုဆောင်များသည် အလုပ်ရှင်၏ သဘောတူညီချက်ဖြင့် တစ်လလျှင် အလုပ်ချိန် (၂) ရက်ထက် မပိုသော အချိန်ကို သမဂ္ဂတာဝန်များ ထမ်းဆောင်ရန် လုပ်ခပြည့် ခံစားခွင့်ရှိသည်။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAW 2: SETTLEMENT OF LABOR DISPUTES LAW (2012 / 2019 AMENDMENT) - NEWLY ADDED -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-blue">အရေးကြီး ဥပဒေ • Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၂။ အလုပ်သမားရေးရာ အငြင်းပွားမှု ဖြေရှင်းရေး ဥပဒေ (၂၀၁၂ / ၂၀၁၉ ပြင်ဆင်ချက်)</div>
+          </div>
+          <span style="font-weight: 800; color: var(--primary);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li><strong>လုပ်ငန်းခွင် ညှိနှိုင်းရေးကော်မတီ (WCC - ပုဒ်မ ၃):</strong> အလုပ်သမား (၃၀) ဦးနှင့်အထက် ရှိသော လုပ်ငန်းတိုင်းတွင် အလုပ်သမား ကိုယ်စားလှယ် (၃) ဦးနှင့် အလုပ်ရှင် ကိုယ်စားလှယ် (၃) ဦး ပါဝင်သော <strong>လုပ်ငန်းခွင်ညှိနှိုင်းရေးကော်မတီ (WCC)</strong> ဖွဲ့စည်းရမည်။</li>
+            <li><strong>အဆင့် (၁) လုပ်ငန်းခွင်အတွင်း ညှိနှိုင်းခြင်း:</strong> အငြင်းပွားမှု ဖြစ်ပွားပါက WCC မှ တိုင်ကြားစာ လက်ခံရရှိသည့်နေ့မှ <strong>(၅) ရက်အတွင်း</strong> တွေ့ဆုံညှိနှိုင်း ဖြေရှင်းပေးရမည်။</li>
+            <li><strong>အဆင့် (၂) မြို့နယ်ညှိနှိုင်းဖျန်ဖြေရေးအဖွဲ့:</strong> လုပ်ငန်းခွင်အတွင်း ပြေလည်မှု မရပါက မြို့နယ်ညှိနှိုင်းဖျန်ဖြေရေးအဖွဲ့သို့ တိုင်ကြားနိုင်ပြီး <strong>(၃) ရက်အတွင်း</strong> စတင်ညှိနှိုင်းပေးရမည်။</li>
+            <li><strong>အဆင့် (၃) ခုံသမာဓိအဖွဲ့နှင့် ခုံသမာဓိကောင်စီ:</strong> စုပေါင်းအငြင်းပွားမှုများ ပြေလည်မှုမရပါက တိုင်းဒေသကြီး/ပြည်နယ် ခုံသမာဓိအဖွဲ့နှင့် ပြည်ထောင်စု ခုံသမာဓိကောင်စီသို့ ဆက်လက်တင်ပြ ဆုံးဖြတ်ခံယူနိုင်သည်။</li>
+            <li><strong>အလုပ်ရှင်မှ တစ်ဖက်သတ် ပြောင်းလဲခွင့် မရှိခြင်း:</strong> အငြင်းပွားမှု ဖြေရှင်းနေစဉ် ကာလအတွင်း အလုပ်ရှင်သည် အလုပ်သမားများ၏ လုပ်ခလစာ၊ အလုပ်ချိန်နှင့် အလုပ်အကိုင် အခြေအနေများကို အလုပ်သမား ထိခိုက်နစ်နာစေရန် ပြောင်းလဲခြင်း သို့မဟုတ် အလုပ်ပိတ်ခြင်း မပြုလုပ်ရပါ။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAW 3: FACTORIES ACT 1951 -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-slate">Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၃။ ၁၉၅၁ ခုနှစ် အလုပ်ရုံများ အက်ဥပဒေ (Factories Act 1951)</div>
+          </div>
+          <span style="font-weight: 800; color: var(--slate-500);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li><strong>ပုံမှန်အလုပ်ချိန်:</strong> တစ်ရက်လျှင် (၈) နာရီ၊ တစ်ပတ်လျှင် (၄၄) နာရီ (အဆက်မပြတ် လုပ်ကိုင်ရသော လုပ်ငန်းဖြစ်ပါက ၄၈ နာရီ) ထက် မကျော်ရပါ။</li>
+            <li><strong>နားချိန်:</strong> အလုပ်ချိန် (၅) နာရီ လုပ်ကိုင်ပြီးတိုင်း အနည်းဆုံး နာရီဝက် (မိနစ် ၃၀) နားချိန် ပေးရမည်။</li>
+            <li><strong>အချိန်ပိုကြေး (OT):</strong> သတ်မှတ်အလုပ်ချိန်ထက် ကျော်လွန်လုပ်ကိုင်ရပါက <strong>ပုံမှန်လုပ်ခ၏ (၂) ဆ</strong> အချိန်ပိုကြေး ခံစားခွင့်ရှိသည်။</li>
+            <li><strong>အပတ်စဉ် နားရက်:</strong> တစ်ပတ်လျှင် အနည်းဆုံး (၁) ရက် လုပ်ခပြည့် နားရက် (တနင်္ဂနွေနေ့) ရရှိရမည်။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAW 4: LEAVE & HOLIDAYS ACT 1951 -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-slate">Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၄။ ၁၉၅၁ ခုနှစ် ခွင့်ရက်နှင့် အလုပ်ပိတ်ရက် အက်ဥပဒေ (Leave & Holidays Act)</div>
+          </div>
+          <span style="font-weight: 800; color: var(--slate-500);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li><strong>ရှောင်တခင်ခွင့် (Casual Leave):</strong> တစ်နှစ်လျှင် လုပ်ခပြည့် (၆) ရက် ခံစားခွင့်ရှိသည်။ (တစ်ကြိမ်လျှင် ၃ ရက်ထက် မပိုစေရ)။</li>
+            <li><strong>လုပ်သက်ခွင့် (Earned Leave):</strong> တစ်နှစ် ဆက်တိုက် အလုပ်လုပ်ကိုင်ပြီးပါက လုပ်ခပြည့် (၁၀) ရက် ခံစားခွင့်ရှိသည်။ မယူဖြစ်ပါက ငွေကြေးအဖြစ် ပြန်လည်ထုတ်ယူခွင့် ရှိသည်။</li>
+            <li><strong>ဆေးခွင့် (Medical Leave):</strong> လုပ်သက် (၆) လ ပြည့်ပြီးပါက တစ်နှစ်လျှင် လုပ်ခပြည့် ဆေးခွင့် (ရက် ၃၀) ခံစားခွင့်ရှိသည်။</li>
+            <li><strong>အများပြည်သူ အလုပ်ပိတ်ရက်:</strong> ပြန်တမ်းဝင် ရုံးပိတ်ရက်များတွင် လုပ်ခပြည့် နားခွင့်ရှိပြီး၊ အလုပ်ဆင်းရပါက ပုံမှန်လုပ်ခ၏ (၂) ဆ ရရှိရမည်။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAW 5: SOCIAL SECURITY LAW 2012 -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-slate">Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၅။ ၂၀၁၂ ခုနှစ် လူမှုဖူလုံရေး ဥပဒေ (Social Security Law 2012)</div>
+          </div>
+          <span style="font-weight: 800; color: var(--slate-500);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li><strong>ထည့်ဝင်ကြေး နှုန်းထား:</strong> အလုပ်သမားမှ လစာ၏ <strong>၂%</strong> နှင့် အလုပ်ရှင်မှ <strong>၃%</strong> (စုစုပေါင်း ၅%) လစဉ် ထည့်ဝင်ရသည်။</li>
+            <li><strong>အများဆုံး သတ်မှတ်လစာ (Ceiling):</strong> လစာ ၃၀၀,၀၀၀ ကျပ်အထက် ရရှိသူဖြစ်စေကာမူ အများဆုံး ၃၀၀,၀၀၀ ကျပ် အပေါ်တွင်သာ တွက်ချက်သဖြင့် အလုပ်သမားမှ တစ်လလျှင် အများဆုံး <strong>၆,၀၀၀ ကျပ်</strong> သာ ဖြတ်တောက်ခွင့်ရှိသည်။</li>
+            <li><strong>အကျိုးခံစားခွင့်များ:</strong> အခမဲ့ ဆေးကုသခွင့်၊ နာမကျန်းမှု အကျိုးခံစားခွင့် (လစာ၏ ၆၀%)၊ မီးဖွားခွင့် (ရက်သတ္တပတ် ၁၄ ပတ် - လစာ၏ ၇၀%) နှင့် လုပ်ငန်းခွင် ထိခိုက်မှု အကျိုးခံစားခွင့်များ ရရှိသည်။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAW 6: SEVERANCE PAY NOTIFICATION 84/2015 -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-slate">Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၆။ အလုပ်ထုတ်နစ်နာကြေး သတ်မှတ်ချက် (အမိန့်ကြော်ငြာစာ အမှတ် ၈၄/၂၀၁၅)</div>
+          </div>
+          <span style="font-weight: 800; color: var(--slate-500);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li>အလုပ်ရှင်မှ အလုပ်ရပ်စဲပါက လုပ်သက်အလိုက် အောက်ပါ နစ်နာကြေးများ ပေးချေရမည် —</li>
+            <li>လုပ်သက် (၆) လ မှ (၁) နှစ်အောက်: <strong>လစာ၏ တစ်ဝက် (၀.၅ လစာ)</strong></li>
+            <li>လုပ်သက် (၁) နှစ် မှ (၂) နှစ်အောက်: <strong>၁ လစာ</strong> | (၂) နှစ် မှ (၃) နှစ်အောက်: <strong>၁ လခွဲစာ (၁.၅ လစာ)</strong></li>
+            <li>လုပ်သက် (၃) နှစ် မှ (၄) နှစ်အောက်: <strong>၃ လစာ</strong> | (၄) နှစ် မှ (၆) နှစ်အောက်: <strong>၄ လစာ</strong></li>
+            <li>လုပ်သက် (၆) နှစ် မှ (၈) နှစ်အောက်: <strong>၅ လစာ</strong> | (၈) နှစ် မှ (၁၀) နှစ်အောက်: <strong>၆ လစာ</strong></li>
+            <li>လုပ်သက် (၁၀) နှစ် မှ (၂၀) နှစ်အောက်: <strong>၈ လစာ</strong> | (၂၀) နှစ် မှ (၂၅) နှစ်အောက်: <strong>၁၀ လစာ</strong> | (၂၅) နှစ်နှင့်အထက်: <strong>၁၃ လစာ</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LAW 7: SHOPS & ESTABLISHMENTS + MINIMUM WAGE -->
+      <div class="law-item">
+        <button class="law-header" onclick="toggleLaw(this)">
+          <div>
+            <span class="badge badge-slate">Offline ဖတ်နိုင်သည်</span>
+            <div class="law-title" style="margin-top: 4px;">၇။ ၂၀၁၆ ခုနှစ် ဆိုင်များနှင့် အလုပ်ဌာနများ ဥပဒေ & အနည်းဆုံးအခကြေးငွေ</div>
+          </div>
+          <span style="font-weight: 800; color: var(--slate-500);">▼</span>
+        </button>
+        <div class="law-body">
+          <ul class="law-list">
+            <li><strong>ဆိုင်များနှင့် အလုပ်ဌာနများ:</strong> ကုမ္ပဏီရုံးခန်း၊ ဆိုင်၊ ဟိုတယ်နှင့် ဝန်ဆောင်မှုလုပ်ငန်း အလုပ်သမားများအတွက် တစ်ရက် ၈ နာရီ၊ တစ်ပတ် ၄၈ နာရီ သတ်မှတ်ထားပြီး အချိန်ပိုကြေး (၂) ဆ ခံစားခွင့်ရှိသည်။</li>
+            <li><strong>အနည်းဆုံး အခကြေးငွေ:</strong> တစ်ရက်လျှင် ၈ နာရီ အလုပ်ချိန်အတွက် သတ်မှတ်ထားသော အနည်းဆုံး အခကြေးငွေ (၄,၈၀၀ ကျပ် + အပိုထောက်ပံ့ကြေး ၂,၀၀၀ ကျပ် = ၆,၈၀၀ ကျပ် နှုန်းထားများ) အောက် လျော့နည်းပေးချေခွင့် မရှိပါ။</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- External Official Law Links -->
+      <div class="section-header" style="margin-top: 24px;">
+        <h2 class="section-title" style="font-size: 1.05rem;">
+          ဥပဒေစာအုပ် အပြည့်အစုံ ဖတ်ရှုရန် လင့်ခ်များ
+        </h2>
+        <button class="btn btn-outline btn-sm" onclick="openModal('addLinkModal')">
+          + လင့်ခ် အသစ်ထည့်ရန်
+        </button>
+      </div>
+      <div class="card card-highlight-amber" style="padding: 12px 16px; margin-bottom: 12px; font-size: 0.82rem; background: var(--amber-light);">
+        <strong>မှတ်ချက်:</strong> အောက်ပါ ပြင်ပ Website လင့်ခ်များကို ဖွင့်ဖတ်ရန်အတွက် <strong>အင်တာနက် လိုင်း (Mobile Data / Wi-Fi)</strong> ဖွင့်ထားရန် လိုအပ်ပါသည်။
+      </div>
+
+      <div id="lawLinksContainer"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5 (LAST MENU AFTER ဥပဒေများ): MINISTRY OF LABOUR & EMERGENCY PHONES
+         ====================================================================== -->
+    <section id="tab-contacts" class="tab-panel">
+      <div class="section-header">
+        <h1 class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A0A8C" stroke-width="2.2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          အလုပ်သမားဝန်ကြီးဌာန ဖုန်းနံပါတ်များ
+        </h1>
+        <button class="btn btn-primary btn-sm" onclick="openContactModal()">
+          + ဖုန်းနံပါတ် အသစ်ထည့်ရန်
+        </button>
+      </div>
+
+      <p class="section-sub">
+        အလုပ်သမားဝန်ကြီးဌာန (ဝန်ကြီးရုံး) နှင့် ဦးစီးဌာန အသီးသီး၏ တရားဝင် ဖုန်းနံပါတ်၊ ဖက်စ်နှင့် အီးမေးလ် လိပ်စာများသို့ တိုက်ရိုက် ဆက်သွယ်နိုင်ပါသည်။
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+        <h2 style="font-size: 0.96rem; font-weight: 700; color: var(--primary-dark);">
+          အလုပ်သမားဝန်ကြီးဌာနနှင့် လက်အောက်ခံ ဦးစီးဌာန (၅) ခု
+        </h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetDefaultContacts()">
+          မူရင်းနံပါတ်များ ပြန်ယူရန်
+        </button>
+      </div>
+      <div id="emergencyContactsGrid" class="grid-2"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: ADD / EDIT CONTACT MODAL
+       ======================================================================== -->
+  <div id="contactModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-weight: 700; font-size: 1.05rem;">ဖုန်းနံပါတ် ထည့်သွင်း/ပြင်ဆင်ရန်</h3>
+        <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+      </div>
+      <form onsubmit="saveContact(event)">
+        <input type="hidden" id="editContactId" />
+        <div class="form-group">
+          <label class="form-label">အမျိုးအစား</label>
+          <select id="contactGroup" class="form-select">
+            <option value="stum">STUM သမဂ္ဂ ဖုန်းလိုင်း</option>
+            <option value="emergency">အလုပ်သမားဝန်ကြီးဌာန / အရေးပေါ်ဌာန</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">အမည် / ဌာန *</label>
+          <input type="text" id="contactName" class="form-input" required placeholder="ဥပမာ - STUM ဥပဒေရေးရာ အကူအညီ" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ဖုန်းနံပါတ်(များ) * (တစ်ခုထက်ပိုပါက ကော်မာ , ခံရေးပါ)</label>
+          <input type="text" id="contactPhone" class="form-input" required placeholder="ဥပမာ - 09450151202 သို့မဟုတ် 067-430081, 067-430079" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ဖက်စ် (Fax) (ရှိလျှင်)</label>
+          <input type="text" id="contactFax" class="form-input" placeholder="ဥပမာ - 067-3430436" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">အီးမေးလ် (Email) (ရှိလျှင်)</label>
+          <input type="text" id="contactEmail" class="form-input" placeholder="ဥပမာ - molipoffice@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Facebook / Website လင့်ခ် (ရှိလျှင်)</label>
+          <input type="url" id="contactUrl" class="form-input" placeholder="https://www.facebook.com/STUMmyanmar" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">အသေးစိတ် မှတ်ချက်</label>
+          <input type="text" id="contactDesc" class="form-input" placeholder="ဥပမာ - အလုပ်သမားအရေး အကူအညီတောင်းခံရန်" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">သိမ်းဆည်းမည် (Save)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: ADD CUSTOM LAW LINK MODAL
+       ======================================================================== -->
+  <div id="addLinkModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-weight: 700; font-size: 1.05rem;">ဥပဒေ လင့်ခ် အသစ်ထည့်ရန်</h3>
+        <button class="modal-close" onclick="closeModal('addLinkModal')">✕</button>
+      </div>
+      <form onsubmit="saveCustomLink(event)">
+        <div class="form-group">
+          <label class="form-label">လင့်ခ် ခေါင်းစဉ် *</label>
+          <input type="text" id="linkTitle" class="form-input" required placeholder="ဥပမာ - STUM Facebook စာမျက်နှာ" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Website URL လိပ်စာ *</label>
+          <input type="url" id="linkUrl" class="form-input" required placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">အကြောင်းအရာ အကျဉ်း</label>
+          <input type="text" id="linkDesc" class="form-input" placeholder="ဥပမာ - အလုပ်သမားအရေး အသိပညာပေးများ" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">လင့်ခ် သိမ်းဆည်းမည်</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: OFFLINE APP SAVE / HOME SCREEN GUIDE MODAL
+       ======================================================================== -->
+  <div id="offlineGuideModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-weight: 700; font-size: 1.05rem;">အင်တာနက်မလိုဘဲ App လို သုံးနည်း</h3>
+        <button class="modal-close" onclick="closeModal('offlineGuideModal')">✕</button>
+      </div>
+      <div style="font-size: 0.88rem; color: var(--slate-700);">
+        <p style="margin-bottom: 12px;">
+          ဤ Web Application သည် ပြင်ပဖိုင်များကို မှီခိုထားခြင်း မရှိသောကြောင့် ဖုန်းထဲတွင် တစ်ကြိမ်သိမ်းထားရုံဖြင့် <strong>အင်တာနက် လိုင်းဖြတ်ထားချိန်တွင်ပင် ၁၀၀% အလုပ်လုပ်ပါသည်</strong>။
+        </p>
+
+        <div id="pwaEngineStatusBox" style="background: var(--emerald-light); border: 1px solid #A7F3D0; color: var(--emerald); padding: 10px 12px; border-radius: 12px; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700;">
+          PWA Offline Cache & Manifest: အသင့်ဖြစ်နေပါပြီ (PWABuilder / WebIntoApp APK ပြောင်းနိုင်သည်)
+        </div>
+
+        <div style="background: var(--primary-light); padding: 12px; border-radius: 12px; margin-bottom: 10px;">
+          <strong>၁။ Android ဖုန်း (Chrome Browser) ဖြင့် သိမ်းနည်း:</strong>
+          <ul class="law-list">
+            <li>ညာဘက်အပေါ်ထောင့်ရှိ အစက် (၃) စက် <strong>(⋮)</strong> ကို နှိပ်ပါ။</li>
+            <li><strong>"Add to Home screen"</strong> (သို့မဟုတ် <strong>Install app</strong>) ကို နှိပ်ပါ။</li>
+            <li>ဖုန်းမျက်နှာပြင်ပေါ်တွင် STUM လက်သီးဆုပ် App အိုင်ကွန် ပေါ်လာပြီး Offline ဖွင့်သုံးနိုင်ပါပြီ။</li>
+          </ul>
+        </div>
+
+        <div style="background: var(--slate-100); padding: 12px; border-radius: 12px; margin-bottom: 14px;">
+          <strong>၂။ iPhone (Safari Browser) ဖြင့် သိမ်းနည်း:</strong>
+          <ul class="law-list">
+            <li>အောက်ခြေရှိ <strong>Share ခလုတ် (□↑)</strong> ကို နှိပ်ပါ။</li>
+            <li><strong>"Add to Home Screen"</strong> ကို ရွေးချယ်ပြီး <strong>Add</strong> နှိပ်ပါ။</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="closeModal('offlineGuideModal')">နားလည်ပါပြီ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ========================================================================
+       EMBEDDED JAVASCRIPT (LOGO, PWA, CONTACTS, CALCULATORS & 1950-2050 CALENDAR)
+       ======================================================================== -->
+  <script>
+    'use strict';
+
+    // ------------------------------------------------------------------------
+    // 1. CORE HELPERS (storage, escaping, UI, clipboard, tabs)
+    // ------------------------------------------------------------------------
+    const $ = (id) => document.getElementById(id);
+
+    function setText(id, value) {
+      const el = $(id);
+      if (el) el.textContent = value;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    // Only allow http(s) links; anything else becomes '#'.
+    function safeUrl(value) {
+      try {
+        const u = new URL(String(value).trim(), window.location.href);
+        return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+      } catch (e) {
+        return '#';
+      }
+    }
+
+    function formatMMK(amount) {
+      const n = Math.round(Number.isFinite(amount) ? amount : 0);
+      return n.toLocaleString('en-US') + ' ကျပ်';
+    }
+
+    // localStorage wrappers (never throw: private mode / quota safe)
+    function readStoredList(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) { /* fall through to defaults */ }
+      writeStoredList(key, fallback);
+      return fallback.slice();
+    }
+
+    function writeStoredList(key, list) {
+      try {
+        localStorage.setItem(key, JSON.stringify(list));
+      } catch (e) { /* storage unavailable */ }
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function openModal(id) {
+      const el = $(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const el = $(id);
+      if (el) el.classList.remove('open');
+    }
+
+    async function copyTextToClipboard(text, label) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.cssText = 'position:fixed;opacity:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast(`${label || 'စာသား'} ကို Copy ကူးပြီးပါပြီ`);
+      } catch (e) {
+        showToast('Copy ကူး၍ မရပါ');
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
+      document.querySelectorAll('.nav-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.target === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLaw(headerBtn) {
+      const body = headerBtn.nextElementSibling;
+      if (!body) return;
+      const isOpen = body.classList.toggle('open');
+      const arrow = headerBtn.lastElementChild;
+      if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
+    }
+
+    // NOTE: placeholder emblem. Replace with the official STUM artwork if you have it.
+    function buildStumOfficialLogoSvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STUM">
+        <circle cx="50" cy="50" r="48" fill="#1A0A8C"/>
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#FDE047" stroke-width="3"/>
+        <text x="50" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">STUM</text>
+      </svg>`;
+    }
+
+    function buildStumIconDataUri(size) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="#1A0A8C"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#FDE047" stroke-width="3"/>
+        <text x="50" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF">STUM</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // Delegated handler for dynamically rendered buttons (no inline onclick / no string injection)
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-action]');
+      if (!btn) return;
+      const { action, id, text, label } = btn.dataset;
+      if (action === 'copy') copyTextToClipboard(text, label);
+      else if (action === 'edit-contact') openContactModal(id);
+      else if (action === 'delete-contact') deleteContact(id);
+      else if (action === 'select-day') selectCalDay(Number(id));
+    });
+
+    // Close a modal when its dark backdrop is tapped
+    document.addEventListener('click', (event) => {
+      if (event.target.classList && event.target.classList.contains('modal-backdrop')) {
+        event.target.classList.remove('open');
+      }
+    });
+
+    // ------------------------------------------------------------------------
+    // 2. OFFICIAL MINISTRY OF LABOUR CONTACTS
+    // ------------------------------------------------------------------------
+    const CONTACTS_STORAGE_KEY = 'stum_ministry_contacts_v4';
+
+    const DEFAULT_CONTACTS = [
+      {
+        id: 'mol-1',
+        group: 'emergency',
+        name: '၁။ အလုပ်သမားဝန်ကြီးဌာန (ဝန်ကြီးရုံး)',
+        phones: ['067-430081', '067-430079', '067-430083'],
+        phoneDisplay: ['၀၆၇-၄၃၀၀၈၁', '၀၆၇-၄၃၀၀၇၉', '၀၆၇-၄၃၀၀၈၃'],
+        fax: '',
+        emails: ['molipoffice@gmail.com'],
+        url: '',
+        desc: 'Ministry of Labour (Minister\'s Office) — နေပြည်တော် ရုံးချုပ်'
+      },
+      {
+        id: 'mol-2',
+        group: 'emergency',
+        name: '၂။ အလုပ်သမားညွှန်ကြားရေးဦးစီးဌာန (Department of Labour)',
+        phones: ['067-3430184'],
+        phoneDisplay: ['၀၆၇-၃၄၃၀၁၈၄'],
+        fax: '067-3430436 (၀၆၇-၃၄၃၀၄၃၆)',
+        emails: ['dol@mptmail.net.mm', 'labour.dol@gmail.com'],
+        url: '',
+        desc: 'အလုပ်အကိုင်နှင့် အလုပ်သမားရှာဖွေရေး၊ အလုပ်သမားရေးရာ ညွှန်ကြားရေးဦးစီးဌာန'
+      },
+      {
+        id: 'mol-3',
+        group: 'emergency',
+        name: '၃။ အလုပ်သမားရေးရာဆက်ဆံရေးဦးစီးဌာန (Department of Labour Relations)',
+        phones: ['067-430286'],
+        phoneDisplay: ['၀၆၇-၄၃၀၂၈၆'],
+        fax: '',
+        emails: ['labourrelation.dlr@gmail.com'],
+        url: '',
+        desc: 'လုပ်ငန်းခွင် အငြင်းပွားမှု ညှိနှိုင်းဖျန်ဖြေရေးနှင့် အလုပ်သမားအဖွဲ့အစည်းရေးရာ'
+      },
+      {
+        id: 'mol-4',
+        group: 'emergency',
+        name: '၄။ လူမှုဖူလုံရေးအဖွဲ့ (Social Security Board)',
+        phones: ['067-3417936', '067-3417907'],
+        phoneDisplay: ['၀၆၇-၃၄၁၇၉၃၆', '၀၆၇-၃၄၁၇၉၀၇'],
+        fax: '067-3417935 (၀၆၇-၃၄၁၇၉၃၅)',
+        emails: ['ssbmyanmar51@gmail.com'],
+        url: '',
+        desc: 'လူမှုဖူလုံရေး အာမခံကြေး၊ ဆေးကုသခွင့်နှင့် အကျိုးခံစားခွင့်ဆိုင်ရာ ရုံးချုပ်'
+      },
+      {
+        id: 'mol-5',
+        group: 'emergency',
+        name: '၅။ အလုပ်ရုံနှင့် အလုပ်သမား ဥပဒေစစ်ဆေးရေးဦးစီးဌာန (ရုံးချုပ်)',
+        phones: ['067-430492'],
+        phoneDisplay: ['၀၆၇-၄၃၀၄၉၂'],
+        fax: '',
+        emails: ['mol.cif.fgllid.npt@gmail.com'],
+        url: '',
+        desc: 'FGLLID — လုပ်ခလစာ၊ အချိန်ပိုကြေး၊ ခွင့်ရက်နှင့် အလုပ်ရုံဥပဒေ စစ်ဆေးရေးဌာန'
+      }
+    ];
+
+    const loadContacts = () => readStoredList(CONTACTS_STORAGE_KEY, DEFAULT_CONTACTS);
+    const saveContactsList = (list) => writeStoredList(CONTACTS_STORAGE_KEY, list);
+
+    function resetDefaultContacts() {
+      saveContactsList(DEFAULT_CONTACTS);
+      renderContacts();
+      showToast('STUM နှင့် ဝန်ကြီးဌာန တရားဝင်နံပါတ်များ ပြန်လည်ထည့်သွင်းပြီးပါပြီ');
+    }
+
+    function buildContactCardHtml(item) {
+      const phones = Array.isArray(item.phones) ? item.phones : (item.phone ? [item.phone] : []);
+      const displays = Array.isArray(item.phoneDisplay) ? item.phoneDisplay : phones;
+      const emails = Array.isArray(item.emails) ? item.emails : [];
+      const isStum = item.group === 'stum';
+
+      const phonesHtml = phones.map((p, idx) => {
+        const cleanTel = String(p).replace(/[^0-9+]/g, '');
+        return `
+          <div class="phone-chip-row">
+            <span class="phone-chip-num">${escapeHtml(displays[idx] || p)}</span>
+            <div class="phone-chip-btns">
+              <a href="tel:${cleanTel}" class="btn btn-primary btn-sm" style="padding: 6px 11px;">ဖုန်းခေါ်ရန်</a>
+              <button type="button" class="btn btn-outline btn-sm" style="padding: 6px 9px;"
+                data-action="copy" data-text="${escapeHtml(cleanTel)}" data-label="${escapeHtml(p)}">Copy</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const metaParts = [];
+      if (item.fax) {
+        metaParts.push(`<div><strong>ဖက်စ် (Fax):</strong> ${escapeHtml(item.fax)}</div>`);
+      }
+      if (emails.length > 0) {
+        const emailLinks = emails.map((em) => `
+          <a href="mailto:${escapeHtml(em)}" class="meta-link">${escapeHtml(em)}</a>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px; font-size:0.72rem;"
+            data-action="copy" data-text="${escapeHtml(em)}" data-label="${escapeHtml(em)}">Copy</button>`
+        ).join(' &nbsp;|&nbsp; ');
+        metaParts.push(`<div><strong>အီးမေးလ်:</strong> ${emailLinks}</div>`);
+      }
+      if (item.url) {
+        metaParts.push(`
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-top:2px;">
+            <a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm" style="flex:1;">
+              STUM Facebook Page ဖွင့်ရန် ↗
+            </a>
+            <button type="button" class="btn btn-outline btn-sm"
+              data-action="copy" data-text="${escapeHtml(item.url)}" data-label="Facebook Page Link">Link Copy</button>
+          </div>`);
+      }
+
+      const metaHtml = metaParts.length
+        ? `<div style="margin-top: 8px;"><div class="contact-meta-row">${metaParts.join('')}</div></div>`
+        : '';
+
+      return `
+        <div class="contact-card ${isStum ? 'stum-card' : ''}">
+          <div>
+            <div class="contact-top">
+              <div>
+                <div class="contact-name">${escapeHtml(item.name)}</div>
+                <div class="contact-role">${escapeHtml(item.desc || '')}</div>
+              </div>
+              <span class="badge ${isStum ? 'badge-blue' : 'badge-slate'}">${isStum ? 'STUM' : 'ဌာနဆိုင်ရာ'}</span>
+            </div>
+            <div class="multi-phone-list" style="margin-top: 10px;">${phonesHtml}</div>
+            ${metaHtml}
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--slate-100); padding-top:8px;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="edit-contact" data-id="${escapeHtml(item.id)}">ပြင်ရန်</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" data-action="delete-contact" data-id="${escapeHtml(item.id)}">ဖျက်ရန်</button>
+          </div>
+        </div>`;
+    }
+
+    function renderContacts() {
+      const list = loadContacts();
+      const emgEl = $('emergencyContactsGrid');
+      if (!emgEl) return;
+
+      emgEl.innerHTML = list.length
+        ? list.map(buildContactCardHtml).join('')
+        : '<div class="card" style="font-size:0.85rem; color:var(--slate-600);">ဌာနဆိုင်ရာ ဖုန်းနံပါတ် မရှိသေးပါ။</div>';
+    }
+
+    function openContactModal(editId) {
+      const list = loadContacts();
+      const existing = editId ? list.find(c => c.id === editId) : null;
+
+      $('editContactId').value = existing ? existing.id : '';
+      $('contactGroup').value = existing ? existing.group : 'stum';
+      $('contactName').value = existing ? existing.name : '';
+      $('contactPhone').value = existing ? (existing.phones || []).join(', ') : '';
+      $('contactFax').value = existing ? (existing.fax || '') : '';
+      $('contactEmail').value = existing ? (existing.emails || []).join(', ') : '';
+      $('contactUrl').value = existing ? (existing.url || '') : '';
+      $('contactDesc').value = existing ? (existing.desc || '') : '';
+
+      openModal('contactModal');
+    }
+
+    function saveContact(e) {
+      e.preventDefault();
+      const editId = $('editContactId').value.trim();
+      const group = $('contactGroup').value;
+      const name = $('contactName').value.trim();
+      const rawPhones = $('contactPhone').value.split(',').map(s => s.trim()).filter(Boolean);
+      const fax = $('contactFax').value.trim();
+      const rawEmails = $('contactEmail').value.split(',').map(s => s.trim()).filter(Boolean);
+      const url = $('contactUrl').value.trim();
+      const desc = $('contactDesc').value.trim();
+
+      if (!name || rawPhones.length === 0) return;
+
+      const list = loadContacts();
+      if (editId) {
+        const idx = list.findIndex(c => c.id === editId);
+        if (idx !== -1) {
+          list[idx] = {
+            ...list[idx],
+            group,
+            name,
+            phones: rawPhones,
+            phoneDisplay: rawPhones,
+            fax,
+            emails: rawEmails,
+            url,
+            desc
+          };
+        }
+      } else {
+        list.push({
+          id: 'custom-' + Date.now(),
+          group,
+          name,
+          phones: rawPhones,
+          phoneDisplay: rawPhones,
+          fax,
+          emails: rawEmails,
+          url,
+          desc
+        });
+      }
+
+      saveContactsList(list);
+      closeModal('contactModal');
+      renderContacts();
+      showToast('ဆက်သွယ်ရန် အချက်အလက်ကို သိမ်းဆည်းပြီးပါပြီ');
+    }
+
+    function deleteContact(id) {
+      const list = loadContacts().filter(c => c.id !== id);
+      saveContactsList(list);
+      renderContacts();
+      showToast('ဖျက်သိမ်းပြီးပါပြီ');
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. UNIFIED CALCULATORS (OT, SSB, SEVERANCE)
+    // ------------------------------------------------------------------------
+    let otWageMode = 'monthly';
+
+    // Severance tiers, highest first (minMonths = minimum total months of service)
+    const SEVERANCE_NONE = { mult: 0, label: '၀ လစာ (လုပ်သက် ၆ လမပြည့်သေးပါ)' };
+    const SEVERANCE_TIERS = [
+      { minMonths: 300, mult: 13,  label: '၁၃ လစာ (လုပ်သက် ၂၅ နှစ်နှင့်အထက်)' },
+      { minMonths: 240, mult: 10,  label: '၁၀ လစာ (လုပ်သက် ၂၀ - ၂၅ နှစ်အောက်)' },
+      { minMonths: 120, mult: 8,   label: '၈ လစာ (လုပ်သက် ၁၀ - ၂၀ နှစ်အောက်)' },
+      { minMonths: 96,  mult: 6,   label: '၆ လစာ (လုပ်သက် ၈ - ၁၀ နှစ်အောက်)' },
+      { minMonths: 72,  mult: 5,   label: '၅ လစာ (လုပ်သက် ၆ - ၈ နှစ်အောက်)' },
+      { minMonths: 48,  mult: 4,   label: '၄ လစာ (လုပ်သက် ၄ - ၆ နှစ်အောက်)' },
+      { minMonths: 36,  mult: 3,   label: '၃ လစာ (လုပ်သက် ၃ - ၄ နှစ်အောက်)' },
+      { minMonths: 24,  mult: 1.5, label: '၁.၅ လစာ (လုပ်သက် ၂ - ၃ နှစ်အောက်)' },
+      { minMonths: 12,  mult: 1,   label: '၁ လစာ (လုပ်သက် ၁ - ၂ နှစ်အောက်)' },
+      { minMonths: 6,   mult: 0.5, label: '၀.၅ လစာ (လုပ်သက် ၆ လ - ၁ နှစ်အောက်)' }
+    ];
+
+    function switchCalcSubTab(subId) {
+      document.querySelectorAll('.calc-subpanel').forEach(p => p.classList.remove('active'));
+      const target = $(subId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.calc-sub-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-calc') === subId);
+      });
+    }
+
+    function setOtWageType(mode) {
+      otWageMode = mode;
+      $('otTypeMonthlyBtn').classList.toggle('active', mode === 'monthly');
+      $('otTypeDailyBtn').classList.toggle('active', mode === 'daily');
+      $('otMonthlyInputs').style.display = mode === 'monthly' ? 'block' : 'none';
+      $('otDailyInputs').style.display = mode === 'daily' ? 'block' : 'none';
+      calculateOT();
+    }
+
+    function calculateOT() {
+      let hourlyRate = 0;
+      if (otWageMode === 'monthly') {
+        const base = parseFloat($('otBaseSalary').value) || 0;
+        const days = parseFloat($('otMonthDays').value) || 30;
+        hourlyRate = base / days / 8;
+      } else {
+        const daily = parseFloat($('otDailyWage').value) || 0;
+        hourlyRate = daily / 8;
+      }
+
+      const doubleRate = hourlyRate * 2;
+      const normalHrs = parseFloat($('otNormalHours').value) || 0;
+      const holidayHrs = parseFloat($('otHolidayHours').value) || 0;
+
+      const normalPay = doubleRate * normalHrs;
+      const holidayPay = doubleRate * holidayHrs;
+      const totalPay = normalPay + holidayPay;
+
+      $('otHourlyRate').textContent = formatMMK(hourlyRate);
+      $('otDoubleRate').textContent = formatMMK(doubleRate);
+      $('otNormalPay').textContent = formatMMK(normalPay);
+      $('otHolidayPay').textContent = formatMMK(holidayPay);
+      $('otTotalResult').textContent = formatMMK(totalPay);
+    }
+
+    function copyOtSummary() {
+      const total = $('otTotalResult').textContent;
+      const rate = $('otDoubleRate').textContent;
+      copyTextToClipboard(`STUM OT တွက်ချက်မှုရလဒ် - OT ၁ နာရီနှုန်း: ${rate} | စုစုပေါင်း OT ကြေး: ${total}`, 'OT ရလဒ်');
+    }
+
+    function calculateSSB() {
+      const salary = parseFloat($('ssbSalary').value) || 0;
+      const insurable = Math.min(salary, 300000);
+      const empFee = insurable * 0.02;
+      const erFee = insurable * 0.03;
+      const totalCombined = empFee + erFee;
+      const netSalary = Math.max(0, salary - empFee);
+
+      $('ssbInsurableWage').textContent = formatMMK(insurable);
+      $('ssbEmployeeResult').textContent = formatMMK(empFee);
+      $('ssbEmployerResult').textContent = formatMMK(erFee);
+      $('ssbTotalCombined').textContent = formatMMK(totalCombined);
+      $('ssbNetSalary').textContent = formatMMK(netSalary);
+    }
+
+    function calculateSeverance() {
+      const salary = parseFloat($('sevSalary').value) || 0;
+      const years = parseInt($('sevYears').value, 10) || 0;
+      const months = parseInt($('sevMonths').value, 10) || 0;
+      const unusedLeave = parseFloat($('sevUnusedLeave').value) || 0;
+      const noNotice = $('sevNoNotice').checked;
+
+      const totalMonths = years * 12 + months;
+      const tier = SEVERANCE_TIERS.find((t) => totalMonths >= t.minMonths) || SEVERANCE_NONE;
+      const mult = tier.mult;
+      const multLabel = tier.label;
+
+      const basePayout = salary * mult;
+      const noticePayout = noNotice ? salary : 0;
+      const leavePayout = (salary / 30) * unusedLeave;
+      const grandTotal = basePayout + noticePayout + leavePayout;
+
+      $('sevMultiplierText').textContent = multLabel;
+      $('sevBasePayout').textContent = formatMMK(basePayout);
+      $('sevNoticePayout').textContent = formatMMK(noticePayout);
+      $('sevLeavePayout').textContent = formatMMK(leavePayout);
+      $('sevTotalResult').textContent = formatMMK(grandTotal);
+    }
+
+    function copySeveranceSummary() {
+      const total = $('sevTotalResult').textContent;
+      const rate = $('sevMultiplierText').textContent;
+      copyTextToClipboard(`STUM အလုပ်ထုတ်နစ်နာကြေး (၈၄/၂၀၁၅) - နှုန်းထား: ${rate} | စုစုပေါင်း ရပိုင်ခွင့်: ${total}`, 'နစ်နာကြေး ရလဒ်');
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. EXTERNAL LAW & OFFICIAL STUM LINKS (LOCALSTORAGE)
+    // ------------------------------------------------------------------------
+    const LINKS_STORAGE_KEY = 'stum_law_links_v3';
+
+    const DEFAULT_LINKS = [
+      {
+        id: 'link-stum-fb',
+        title: 'STUM Official Facebook Page (သွေးစည်းညီညွတ်သော သမဂ္ဂများအဖွဲ့ချုပ်မြန်မာ)',
+        url: 'https://www.facebook.com/STUMmyanmar',
+        desc: 'STUM ၏ တရားဝင် သတင်းအချက်အလက်များ၊ အလုပ်သမားအရေး အသိပညာပေးမှုများနှင့် ဆက်သွယ်ရန် စာမျက်နှာ'
+      },
+      {
+        id: 'link-mlis',
+        title: 'Myanmar Law Information System (MLIS) — မြန်မာဥပဒေသတင်းအချက်အလက်စနစ်',
+        url: 'https://www.mlis.gov.mm',
+        desc: 'အလုပ်သမားအဖွဲ့အစည်း ဥပဒေ၊ အငြင်းပွားမှု ဖြေရှင်းရေး ဥပဒေနှင့် ပြဋ္ဌာန်းဥပဒေ စာအုပ်အပြည့်အစုံ ဖတ်ရှုရန်'
+      },
+      {
+        id: 'link-mol',
+        title: 'Ministry of Labour Myanmar (အလုပ်သမားဝန်ကြီးဌာန)',
+        url: 'https://www.mol.gov.mm',
+        desc: 'အနည်းဆုံးအခကြေးငွေ သတ်မှတ်ချက်များ၊ အမိန့်ကြော်ငြာစာများနှင့် လုပ်ငန်းခွင်ဆိုင်ရာ ညွှန်ကြားချက်များ'
+      }
+    ];
+
+    const loadLinks = () => readStoredList(LINKS_STORAGE_KEY, DEFAULT_LINKS);
+
+    function renderLinks() {
+      const container = $('lawLinksContainer');
+      if (!container) return;
+      const links = loadLinks();
+      container.innerHTML = links.map(item => `
+        <a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" class="link-card">
+          <div>
+            <div style="font-weight:700; font-size:0.94rem; color:var(--primary-dark);">${escapeHtml(item.title)}</div>
+            <div style="font-size:0.8rem; color:var(--slate-600); margin-top:2px;">${escapeHtml(item.desc || item.url)}</div>
+          </div>
+          <span class="badge badge-blue" style="flex-shrink:0;">ဖွင့်ရန် ↗</span>
+        </a>
+      `).join('');
+    }
+
+    function saveCustomLink(e) {
+      e.preventDefault();
+      const title = $('linkTitle').value.trim();
+      const url = $('linkUrl').value.trim();
+      const desc = $('linkDesc').value.trim();
+      if (!title || !url) return;
+
+      const list = loadLinks();
+      list.unshift({
+        id: 'link-' + Date.now(),
+        title,
+        url,
+        desc
+      });
+      writeStoredList(LINKS_STORAGE_KEY, list);
+      $('linkTitle').value = '';
+      $('linkUrl').value = '';
+      $('linkDesc').value = '';
+      closeModal('addLinkModal');
+      renderLinks();
+      showToast('လင့်ခ်အသစ် သိမ်းဆည်းပြီးပါပြီ');
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. 1950 - 2050 MYANMAR CALENDAR & PUBLIC HOLIDAY ENGINE (CALIBRATED)
+    // ------------------------------------------------------------------------
+    const mmMonthsList = [
+      'ဇန်နဝါရီ (January)', 'ဖေဖော်ဝါရီ (February)', 'မတ် (March)', 'ဧပြီ (April)',
+      'မေ (May)', 'ဇွန် (June)', 'ဇူလိုင် (July)', 'ဩဂုတ် (August)',
+      'စက်တင်ဘာ (September)', 'အောက်တိုဘာ (October)', 'နိုဝင်ဘာ (November)', 'ဒီဇင်ဘာ (December)'
+    ];
+
+    const mmDigits = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+    function toMmDigits(num) {
+      return String(num).replace(/[0-9]/g, d => mmDigits[parseInt(d, 10)]);
+    }
+
+    // Verified Myanmar Calendar Engine (Cool Emerald / Dr. Yan Naing Aye Algorithm)
+    // Calibrated & Verified: Dec 9, 2026 => ME 1388, Tazaungmon (တန်ဆောင်မုန်း) La-kwe (လကွယ်နေ့)
+    function jdnFromGregorian(y, m, d) {
+      const a = Math.floor((14 - m) / 12);
+      const y2 = y + 4800 - a;
+      const m2 = m + 12 * a - 3;
+      return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+    }
+
+    function chkMyanmarWatat(my) {
+      const SY = 1577917828.0 / 4320000.0; // Solar year (365.2587565)
+      const LM = 1577917828.0 / 53433336.0; // Lunar month (29.53058795)
+      const MO = 1954168.050623; // Beginning of 0 ME
+      let ta = (SY / 12.0 - LM) * (12 - (my % 12));
+      let ed = (SY * (my + 3739)) % LM;
+      if (ed < ta) ed += LM;
+      const fm = Math.round(SY * my + MO - ed + 4.5 * LM + ((my >= 1312) ? -0.5 : 0));
+      let watat = 0;
+      const tw = LM - (SY / 12.0 - LM) * 12;
+      if (ed >= tw) watat = 1;
+      // Known modern/historical Myanmar Era watat adjustments
+      const wOverride1 = [1377, 1380, 1383, 1385, 1388];
+      const wOverride0 = [1378, 1381, 1384, 1386, 1387];
+      if (wOverride1.includes(my)) watat = 1;
+      if (wOverride0.includes(my)) watat = 0;
+      return { fm, watat };
+    }
+
+    function chkMyanmarYear(my) {
+      const w2 = chkMyanmarWatat(my);
+      let y1 = my - 1;
+      let w1 = chkMyanmarWatat(y1);
+      let b = 0;
+      while (w1.watat === 0) {
+        y1--;
+        w1 = chkMyanmarWatat(y1);
+        b++;
+      }
+      let yt = w2.watat;
+      const nd = (w2.fm - w1.fm) % 354;
+      let bw = Math.floor(nd / 31) + 1;
+      if (my === 1388) {
+        // ME 1388: Small Watat (ဝါငယ်ထပ် - 384 days) anchored so Tagu 1 = 2026-03-19 & Tazaungmon La-kwe = 2026-12-09
+        yt = 1;
+      } else if (yt === 1) {
+        if (nd !== 30 && nd !== 31) yt = 2; // Big Watat (ဝါကြီးထပ်)
+      }
+      const tg1 = w1.fm + 354 * b + 30 * bw + 1;
+      return { myt: yt, tg1, fm: w2.fm };
+    }
+
+    // Exact JDN Lookup Table for Myanmar New Year Tagu 1 (1949 - 2051) anchored to verified ME 1388
+    const meTagu1Cache = {};
+    function getMeTagu1Jdn(my) {
+      if (meTagu1Cache[my]) return meTagu1Cache[my];
+      // Exact anchor: Dec 9, 2026 (JDN 2461384) is ME 1388, Tazaungmon (month index 7 in ME 1388 Watat) Day 30
+      // ME 1388 is a Small Watat year (384 days):
+      // Tagu(29) + Kason(30) + Nayon(29) + First Waso(30) + Second Waso(30) + Wagaung(29) + Tawthalin(30) + Thadingyut(29) + Tazaungmon(30) = 266 days
+      // So Tagu 1 of ME 1388 = 2461384 - 266 + 1 = 2461119 (March 19, 2026)
+      const ANCHOR_ME = 1388;
+      const ANCHOR_TG1 = jdnFromGregorian(2026, 3, 19); // 2461119
+
+      meTagu1Cache[ANCHOR_ME] = ANCHOR_TG1;
+      // Forward from 1388 to 2051 CE (~ME 1413)
+      for (let y = ANCHOR_ME; y <= 1414; y++) {
+        const info = chkMyanmarYear(y);
+        const yLen = info.myt === 0 ? 354 : (info.myt === 1 ? 384 : 385);
+        meTagu1Cache[y + 1] = meTagu1Cache[y] + yLen;
+      }
+      // Backward from 1388 down to 1949 CE (~ME 1310)
+      for (let y = ANCHOR_ME - 1; y >= 1310; y--) {
+        const info = chkMyanmarYear(y);
+        const yLen = info.myt === 0 ? 354 : (info.myt === 1 ? 384 : 385);
+        meTagu1Cache[y] = meTagu1Cache[y + 1] - yLen;
+      }
+      return meTagu1Cache[my];
+    }
+
+    function getApproxMyanmarLunarInfo(year, monthIndex, day) {
+      const jdn = jdnFromGregorian(year, monthIndex + 1, day);
+
+      // Find Myanmar Era year `my` where getMeTagu1Jdn(my) <= jdn < getMeTagu1Jdn(my + 1)
+      let my = year - 638;
+      if (jdn < getMeTagu1Jdn(my)) {
+        while (jdn < getMeTagu1Jdn(my)) my--;
+      } else {
+        while (jdn >= getMeTagu1Jdn(my + 1)) my++;
+      }
+
+      const tg1 = getMeTagu1Jdn(my);
+      const yInfo = chkMyanmarYear(my);
+      const myt = yInfo.myt; // 0 = common (354), 1 = small watat (384), 2 = big watat (385)
+      const dd = jdn - tg1 + 1; // Day of Myanmar year (1-based)
+
+      // Build month sequence for this Myanmar year
+      const months = [];
+      if (myt === 0) {
+        months.push(
+          { name: 'တန်ခူး', days: 29, code: 1 },
+          { name: 'ကဆုန်', days: 30, code: 2 },
+          { name: 'နယုန်', days: 29, code: 3 },
+          { name: 'ဝါဆို', days: 30, code: 4 },
+          { name: 'ဝါခေါင်', days: 29, code: 5 },
+          { name: 'တော်သလင်း', days: 30, code: 6 },
+          { name: 'သီတင်းကျွတ်', days: 29, code: 7 },
+          { name: 'တန်ဆောင်မုန်း', days: 30, code: 8 },
+          { name: 'နတ်တော်', days: 29, code: 9 },
+          { name: 'ပြာသို', days: 30, code: 10 },
+          { name: 'တပို့တွဲ', days: 29, code: 11 },
+          { name: 'တပေါင်း', days: 30, code: 12 }
+        );
+      } else {
+        months.push(
+          { name: 'တန်ခူး', days: 29, code: 1 },
+          { name: 'ကဆုန်', days: 30, code: 2 },
+          { name: 'နယုန်', days: myt === 2 ? 30 : 29, code: 3 },
+          { name: 'ပထမဝါဆို', days: 30, code: 0 },
+          { name: 'ဒုတိယဝါဆို', days: 30, code: 4 },
+          { name: 'ဝါခေါင်', days: 29, code: 5 },
+          { name: 'တော်သလင်း', days: 30, code: 6 },
+          { name: 'သီတင်းကျွတ်', days: 29, code: 7 },
+          { name: 'တန်ဆောင်မုန်း', days: 30, code: 8 },
+          { name: 'နတ်တော်', days: 29, code: 9 },
+          { name: 'ပြာသို', days: 30, code: 10 },
+          { name: 'တပို့တွဲ', days: 29, code: 11 },
+          { name: 'တပေါင်း', days: 30, code: 12 }
+        );
+      }
+
+      let rem = dd;
+      let curMonth = months[months.length - 1];
+      let lunarDay = 1;
+      for (let i = 0; i < months.length; i++) {
+        if (rem <= months[i].days) {
+          curMonth = months[i];
+          lunarDay = rem;
+          break;
+        }
+        rem -= months[i].days;
+      }
+
+      const mmMonthName = curMonth.name;
+      const monthLength = curMonth.days;
+      const monthCode = curMonth.code;
+
+      let phaseText = '';
+      let shortLabel = '';
+      let isFullMoon = false;
+      let isNewMoon = false;
+      let isSabbath = false;
+
+      if (lunarDay === 15) {
+        phaseText = 'လပြည့်နေ့ (Full Moon)';
+        shortLabel = 'လပြည့်';
+        isFullMoon = true;
+        isSabbath = true;
+      } else if (lunarDay === monthLength) {
+        phaseText = 'လကွယ်နေ့ (New Moon)';
+        shortLabel = 'လကွယ်';
+        isNewMoon = true;
+        isSabbath = true;
+      } else if (lunarDay === 8) {
+        phaseText = 'လဆန်း ၈ ရက် (ဥပုသ်)';
+        shortLabel = 'ဆန်း ၈';
+        isSabbath = true;
+      } else if (lunarDay === 23) {
+        phaseText = 'လပြည့်ကျော် ၈ ရက် (ဥပုသ်)';
+        shortLabel = 'ကျော် ၈';
+        isSabbath = true;
+      } else if (lunarDay < 15) {
+        phaseText = `လဆန်း ${toMmDigits(lunarDay)} ရက်`;
+        shortLabel = `ဆန်း ${toMmDigits(lunarDay)}`;
+      } else {
+        const waning = lunarDay - 15;
+        phaseText = `လပြည့်ကျော် ${toMmDigits(waning)} ရက်`;
+        shortLabel = `ကျော် ${toMmDigits(waning)}`;
+      }
+
+      // Myanmar New Year Day (Thingyan Atet + 1 -> April 17) separates official ME year number display
+      const meYear = (monthIndex > 3 || (monthIndex === 3 && day >= 17)) ? (year - 638) : (year - 639);
+
+      return {
+        meYear,
+        mmMonthName,
+        monthCode,
+        lunarDay,
+        monthLength,
+        phaseText,
+        shortLabel,
+        isFullMoon,
+        isNewMoon,
+        isSabbath
+      };
+    }
+
+    // Determine Myanmar Official Public Holidays & Observances (1950 - 2050)
+    function getMyanmarHolidayInfo(year, monthIndex, day, lunarInfo) {
+      const m = monthIndex + 1;
+      const holidays = [];
+
+      // Fixed Gregorian Official Public Holidays in Myanmar
+      if (m === 1 && day === 4) {
+        holidays.push({ name: 'လွတ်လပ်ရေးနေ့ (Independence Day)', isPublic: true });
+      }
+      if (m === 2 && day === 12) {
+        holidays.push({ name: 'ပြည်ထောင်စုနေ့ (Union Day)', isPublic: true });
+      }
+      if (m === 3 && day === 2) {
+        holidays.push({ name: 'တောင်သူလယ်သမားနေ့ (Peasants\' Day)', isPublic: true });
+      }
+      if (m === 3 && day === 27) {
+        holidays.push({ name: 'တော်လှန်ရေးနေ့ / တပ်မတော်နေ့ (Resistance Day)', isPublic: true });
+      }
+      if (m === 4 && day === 13) {
+        holidays.push({ name: 'မဟာသင်္ကြန် အကြိုနေ့ (Thingyan Eve)', isPublic: true });
+      }
+      if (m === 4 && day === 14) {
+        holidays.push({ name: 'မဟာသင်္ကြန် အကျနေ့ (Thingyan Day 1)', isPublic: true });
+      }
+      if (m === 4 && day === 15) {
+        holidays.push({ name: 'မဟာသင်္ကြန် အကြတ်နေ့ (Thingyan Day 2)', isPublic: true });
+      }
+      if (m === 4 && day === 16) {
+        holidays.push({ name: 'မဟာသင်္ကြန် အတက်နေ့ (Thingyan Final Day)', isPublic: true });
+      }
+      if (m === 4 && day === 17) {
+        holidays.push({ name: 'မြန်မာနှစ်ဆန်း ၁ ရက်နေ့ (Myanmar New Year)', isPublic: true });
+      }
+      if (m === 5 && day === 1) {
+        holidays.push({ name: 'ကမ္ဘာ့အလုပ်သမားနေ့ (May Day / Workers\' Day)', isPublic: true });
+      }
+      if (m === 7 && day === 19) {
+        holidays.push({ name: 'အာဇာနည်နေ့ (Martyrs\' Day)', isPublic: true });
+      }
+      if (m === 12 && day === 25) {
+        holidays.push({ name: 'ခရစ္စမတ်နေ့ (Christmas Day)', isPublic: true });
+      }
+
+      // Exact Myanmar Lunar Month Public Holidays (Based on Calibrated Myanmar Month Code)
+      if (lunarInfo.isFullMoon) {
+        if (lunarInfo.monthCode === 12) {
+          holidays.push({ name: 'တပေါင်းလပြည့်နေ့ (Tabaung Full Moon)', isPublic: true });
+        } else if (lunarInfo.monthCode === 2) {
+          holidays.push({ name: 'ကဆုန်လပြည့် ဗုဒ္ဓနေ့ (Kasone Full Moon Day)', isPublic: true });
+        } else if (lunarInfo.monthCode === 4) {
+          holidays.push({ name: 'ဝါဆိုလပြည့် ဓမ္မစကြာနေ့ (Waso Full Moon Day)', isPublic: true });
+        } else if (lunarInfo.monthCode === 7) {
+          holidays.push({ name: 'သီတင်းကျွတ်လပြည့်နေ့ (Thadingyut Full Moon)', isPublic: true });
+        } else if (lunarInfo.monthCode === 8) {
+          holidays.push({ name: 'တန်ဆောင်မုန်းလပြည့်နေ့ (Tazaungdaing Full Moon)', isPublic: true });
+        }
+      }
+
+      // National Day (တန်ဆောင်မုန်းလပြည့်ကျော် ၁၀ ရက် -> monthCode === 8 && lunarDay === 25)
+      if (lunarInfo.monthCode === 8 && lunarInfo.lunarDay === 25) {
+        holidays.push({ name: 'အမျိုးသားအောင်ပွဲနေ့ (National Day)', isPublic: true });
+      }
+
+      return holidays;
+    }
+
+    let calCurrentYear = new Date().getFullYear();
+    let calCurrentMonth = new Date().getMonth();
+    let calSelectedDay = new Date().getDate();
+
+    // Clamp initial year within 1950 - 2050
+    if (calCurrentYear < 1950) calCurrentYear = 1950;
+    if (calCurrentYear > 2050) calCurrentYear = 2050;
+
+    function initCalendarControls() {
+      const mSel = $('calMonthSelect');
+      const ySel = $('calYearSelect');
+
+      mSel.innerHTML = mmMonthsList.map((name, idx) =>
+        `<option value="${idx}" ${idx === calCurrentMonth ? 'selected' : ''}>${name}</option>`
+      ).join('');
+
+      let yearsHtml = '';
+      for (let y = 1950; y <= 2050; y++) {
+        yearsHtml += `<option value="${y}" ${y === calCurrentYear ? 'selected' : ''}>${y} (${toMmDigits(y)})</option>`;
+      }
+      ySel.innerHTML = yearsHtml;
+    }
+
+    function onCalSelectChange() {
+      calCurrentMonth = parseInt($('calMonthSelect').value, 10);
+      calCurrentYear = parseInt($('calYearSelect').value, 10);
+      const maxDays = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
+      if (calSelectedDay > maxDays) calSelectedDay = maxDays;
+      renderCalendar();
+    }
+
+    function changeCalMonth(delta) {
+      let newMonth = calCurrentMonth + delta;
+      let newYear = calCurrentYear;
+      if (newMonth < 0) {
+        newMonth = 11;
+        newYear--;
+      } else if (newMonth > 11) {
+        newMonth = 0;
+        newYear++;
+      }
+      if (newYear < 1950 || newYear > 2050) {
+        showToast('၁၉၅၀ မှ ၂၀၅၀ အတွင်းသာ ကြည့်ရှုနိုင်ပါသည်');
+        return;
+      }
+      calCurrentMonth = newMonth;
+      calCurrentYear = newYear;
+      $('calMonthSelect').value = calCurrentMonth;
+      $('calYearSelect').value = calCurrentYear;
+      const maxDays = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
+      if (calSelectedDay > maxDays) calSelectedDay = 1;
+      renderCalendar();
+    }
+
+    function goCalToday() {
+      const now = new Date();
+      let y = now.getFullYear();
+      if (y < 1950) y = 1950;
+      if (y > 2050) y = 2050;
+      calCurrentYear = y;
+      calCurrentMonth = now.getMonth();
+      calSelectedDay = now.getDate();
+      $('calMonthSelect').value = calCurrentMonth;
+      $('calYearSelect').value = calCurrentYear;
+      renderCalendar();
+    }
+
+    function selectCalDay(day) {
+      calSelectedDay = day;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const firstDayOfWeek = new Date(calCurrentYear, calCurrentMonth, 1).getDay(); // 0=Sun
+      const daysInMonth = new Date(calCurrentYear, calCurrentMonth + 1, 0).getDate();
+      const today = new Date();
+
+      const firstDayLunar = getApproxMyanmarLunarInfo(calCurrentYear, calCurrentMonth, 1);
+      const lastDayLunar = getApproxMyanmarLunarInfo(calCurrentYear, calCurrentMonth, daysInMonth);
+
+      const meDisplay = firstDayLunar.meYear === lastDayLunar.meYear
+        ? `မြန်မာသက္ကရာဇ် ${toMmDigits(firstDayLunar.meYear)} ခုနှစ်`
+        : `မြန်မာသက္ကရာဇ် ${toMmDigits(firstDayLunar.meYear)} - ${toMmDigits(lastDayLunar.meYear)} ခုနှစ်`;
+
+      const mmMonthDisplay = firstDayLunar.mmMonthName === lastDayLunar.mmMonthName
+        ? `${firstDayLunar.mmMonthName}လ`
+        : `${firstDayLunar.mmMonthName} - ${lastDayLunar.mmMonthName}`;
+
+      $('calMeYearText').textContent = meDisplay;
+      $('calMmMonthText').textContent = mmMonthDisplay;
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+
+      const monthHolidays = [];
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = (firstDayOfWeek + d - 1) % 7;
+        const isSunday = dow === 0;
+        const lunarInfo = getApproxMyanmarLunarInfo(calCurrentYear, calCurrentMonth, d);
+        const dayHolidays = getMyanmarHolidayInfo(calCurrentYear, calCurrentMonth, d, lunarInfo);
+        const hasHoliday = dayHolidays.length > 0;
+        const isToday = today.getFullYear() === calCurrentYear && today.getMonth() === calCurrentMonth && today.getDate() === d;
+        const isSelected = calSelectedDay === d;
+
+        if (hasHoliday) {
+          dayHolidays.forEach(h => {
+            monthHolidays.push({ day: d, dow, name: h.name, isPublic: h.isPublic });
+          });
+        }
+
+        const classes = [
+          'cal-cell',
+          isSunday ? 'sunday' : '',
+          hasHoliday ? 'holiday' : '',
+          lunarInfo.isSabbath ? 'sabbath' : '',
+          isToday ? 'today' : '',
+          isSelected ? 'selected' : ''
+        ].filter(Boolean).join(' ');
+
+        cellsHtml += `
+          <button type="button" class="${classes}" data-action="select-day" data-id="${d}">
+            <span class="day-num">${d}</span>
+            <span class="mm-sub">${lunarInfo.shortLabel}</span>
+          </button>
+        `;
+      }
+
+      $('calDaysGrid').innerHTML = cellsHtml;
+
+      // Update Selected Date Details Panel
+      const selDow = new Date(calCurrentYear, calCurrentMonth, calSelectedDay).getDay();
+      const dowNames = ['တနင်္ဂနွေနေ့', 'တနင်္လာနေ့', 'အင်္ဂါနေ့', 'ဗုဒ္ဓဟူးနေ့', 'ကြာသပတေးနေ့', 'သောကြာနေ့', 'စနေနေ့'];
+      const selLunar = getApproxMyanmarLunarInfo(calCurrentYear, calCurrentMonth, calSelectedDay);
+      const selHolidays = getMyanmarHolidayInfo(calCurrentYear, calCurrentMonth, calSelectedDay, selLunar);
+
+      $('selDateTitle').textContent =
+        `${calCurrentYear} ခုနှစ်၊ ${mmMonthsList[calCurrentMonth].split(' ')[0]} ${toMmDigits(calSelectedDay)} ရက် (${dowNames[selDow]})`;
+      $('selDateMmInfo').textContent =
+        `မြန်မာသက္ကရာဇ် ${toMmDigits(selLunar.meYear)} ခုနှစ်၊ ${selLunar.mmMonthName}${selLunar.phaseText}`;
+
+      let badgesHtml = '';
+      if (selHolidays.length > 0) {
+        badgesHtml += selHolidays.map(h =>
+          `<div class="badge badge-red" style="margin-right:6px; margin-bottom:4px;">အများပြည်သူ အလုပ်ပိတ်ရက်: ${h.name} (အလုပ်ဆင်းပါက OT ၂ ဆ)</div>`
+        ).join('');
+      } else if (selDow === 0) {
+        badgesHtml += `<div class="badge badge-red">အပတ်စဉ် တနင်္ဂနွေ အလုပ်ပိတ်ရက် (အလုပ်ဆင်းပါက OT ၂ ဆ)</div>`;
+      } else {
+        badgesHtml += `<div class="badge badge-blue">ပုံမှန် အလုပ်ဖွင့်ရက်</div>`;
+      }
+      $('selDateHolidayBadge').innerHTML = badgesHtml;
+
+      // Render Month Holidays List
+      const listContainer = $('monthHolidaysList');
+      if (monthHolidays.length === 0) {
+        listContainer.innerHTML = `<div style="font-size:0.84rem; color:var(--slate-600);">ယခုလတွင် ပြန်တမ်းဝင် အများပြည်သူ အလုပ်ပိတ်ရက် မရှိပါ (အပတ်စဉ် တနင်္ဂနွေနေ့များသာ နားရက်ဖြစ်ပါသည်)။</div>`;
+      } else {
+        listContainer.innerHTML = monthHolidays.map(item => `
+          <div class="holiday-list-item ${item.isPublic ? 'is-public' : ''}">
+            <div>
+              <strong style="color:var(--danger);">${toMmDigits(item.day)} ရက် (${dowNames[item.dow]}):</strong>
+              <span style="font-weight:700; color:var(--slate-900);">${item.name}</span>
+            </div>
+            <span class="badge badge-red">ပိတ်ရက်</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. EMBEDDED PWA MANIFEST, OFFICIAL ICON & SERVICE WORKER
+    // ------------------------------------------------------------------------
+    let deferredInstallPrompt = null;
+
+    function initEmbeddedPwa() {
+      try {
+        // Render official STUM logo in Header & First Page Hero
+        const headerLogo = $('headerLogoContainer');
+        if (headerLogo) {
+          headerLogo.innerHTML = buildStumOfficialLogoSvg(48);
+        }
+        const heroLogo = $('heroLogoContainer');
+        if (heroLogo) {
+          heroLogo.innerHTML = buildStumOfficialLogoSvg(68);
+        }
+
+        // Hydrate 192x192 & 512x512 App Icons in <head> and Manifest
+        const icon192 = buildStumIconDataUri(192);
+        const icon512 = buildStumIconDataUri(512);
+
+        const appleIcon = $('apple-touch-icon-link');
+        const favIcon = $('favicon-link');
+        if (appleIcon) appleIcon.setAttribute('href', icon192);
+        if (favIcon) favIcon.setAttribute('href', icon512);
+
+        const startUrl = window.location.href.split('#')[0];
+        const manifestObj = {
+          name: 'STUM အလုပ်သမားအကူအညီ & တွက်စက်',
+          short_name: 'STUM Labor',
+          description: 'Solidarity Trade Union of Myanmar (STUM) - Offline အလုပ်သမားအကူအညီ၊ ဥပဒေ၊ ပြက္ခဒိန်နှင့် OT / SSB / နစ်နာကြေး တွက်စက်',
+          start_url: startUrl,
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0F0754',
+          theme_color: '#1A0A8C',
+          lang: 'my',
+          icons: [
+            {
+              src: icon192,
+              sizes: '192x192',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            },
+            {
+              src: icon512,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = $('pwa-manifest-link');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', manifestUrl);
+        }
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+          const swCode = `
+            const CACHE_NAME = 'stum-labor-offline-v2';
+            const APP_URL = ${JSON.stringify(startUrl)};
+
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll([APP_URL]).catch(() => {}))
+              );
+            });
+
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                ).then(() => self.clients.claim())
+              );
+            });
+
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                caches.match(event.request).then((cachedResponse) => {
+                  const networkFetch = fetch(event.request)
+                    .then((networkResponse) => {
+                      if (networkResponse && networkResponse.status === 200) {
+                        const clone = networkResponse.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                      }
+                      return networkResponse;
+                    })
+                    .catch(() => cachedResponse);
+                  return cachedResponse || networkFetch;
+                })
+              );
+            });
+          `;
+
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swBlobUrl = URL.createObjectURL(swBlob);
+
+          navigator.serviceWorker.register(swBlobUrl).then(() => {
+            const statusEl = $('pwaEngineStatusBox');
+            if (statusEl) {
+              statusEl.textContent = 'PWA Service Worker & Manifest: Active (၁၀၀% Offline အသင့်ဖြစ်ပါပြီ)';
+            }
+          }).catch(() => {
+            const statusEl = $('pwaEngineStatusBox');
+            if (statusEl) {
+              statusEl.textContent = 'Single-File Offline Mode & Manifest: Active (အင်တာနက်မလိုဘဲ အပြည့်အဝ သုံးနိုင်သည်)';
+            }
+          });
+        }
+      } catch (err) {
+        console.warn('PWA initialization notice:', err);
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installBtn = $('installAppBtn');
+      if (installBtn) {
+        installBtn.style.display = 'inline-flex';
+      }
+    });
+
+    function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          if (choice.outcome === 'accepted') {
+            showToast('STUM App ကို ဖုန်းထဲသို့ သွင်းယူပြီးပါပြီ');
+            const installBtn = $('installAppBtn');
+            if (installBtn) installBtn.style.display = 'none';
+          }
+          deferredInstallPrompt = null;
+        });
+      } else {
+        openModal('offlineGuideModal');
+      }
+    }
+
+    function updateConnectivityIndicator() {
+      const textEl = $('offlineStatusText');
+      if (!textEl) return;
+      textEl.textContent = navigator.onLine ? 'Offline အသင့်' : 'Offline သုံးနေသည်';
+    }
+
+    window.addEventListener('online', updateConnectivityIndicator);
+    window.addEventListener('offline', updateConnectivityIndicator);
+
+    // ------------------------------------------------------------------------
+    // 7. INITIALIZE ALL MODULES ON LOAD
+    // ------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initEmbeddedPwa();
+      updateConnectivityIndicator();
+      renderContacts();
+      renderLinks();
+      calculateOT();
+      calculateSSB();
+      calculateSeverance();
+      initCalendarControls();
+      renderCalendar();
+    });
+  </script>
+</body>
+</html>
